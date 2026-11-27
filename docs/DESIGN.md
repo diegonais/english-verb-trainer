@@ -7,14 +7,14 @@
 
 La app se comporta como un cuaderno de estudio que un profesor corrige. Cada color es una herramienta real de escritorio y tiene **un único significado**:
 
-| Herramienta | Significado en la app | Token |
-| --- | --- | --- |
-| Tinta negra | Contenido impreso: verbos, títulos, acciones primarias | `ink` |
-| Bolígrafo azul | Lo que escribe el usuario (sus respuestas) y el foco | `pen-blue` |
-| Resaltador amarillo | Lo que hay que completar ahora / la opción seleccionada | `marker` |
-| Bolígrafo rojo | Errores y la corrección del profesor | `pen-red` |
-| Bolígrafo verde | Respuesta correcta / dominio | `pen-green` |
-| Papel | Fondos y superficies | `paper`, `sheet`, `paper-sunken` |
+| Herramienta         | Significado en la app                                   | Token                            |
+| ------------------- | ------------------------------------------------------- | -------------------------------- |
+| Tinta negra         | Contenido impreso: verbos, títulos, acciones primarias  | `ink`                            |
+| Bolígrafo azul      | Lo que escribe el usuario (sus respuestas) y el foco    | `pen-blue`                       |
+| Resaltador amarillo | Lo que hay que completar ahora / la opción seleccionada | `marker`                         |
+| Bolígrafo rojo      | Errores y la corrección del profesor                    | `pen-red`                        |
+| Bolígrafo verde     | Respuesta correcta / dominio                            | `pen-green`                      |
+| Papel               | Fondos y superficies                                    | `paper`, `sheet`, `paper-sunken` |
 
 Regla de oro: **no se usa un color fuera de su significado**. Nada de rojo decorativo, nada de verde para botones genéricos, nada de amarillo como fondo de página.
 
@@ -32,33 +32,33 @@ Regla de oro: **no se usa un color fuera de su significado**. Nada de rojo decor
 Se implementan como variables CSS en `src/styles/index.css` mediante `@theme` de Tailwind CSS v4. **Nunca** se escriben valores hex sueltos en componentes; siempre clases o variables del tema.
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* Papel */
-  --color-paper: #f4f0e6;         /* fondo de la app */
-  --color-paper-sunken: #ebe5d7;  /* zonas hundidas, segmentados, chips */
-  --color-sheet: #fbf9f4;         /* hoja elevada: ejercicio, paneles */
-  --color-rule: #ddd5c3;          /* líneas de cuaderno, bordes */
-  --color-rule-strong: #c9bfa9;   /* bordes de inputs, separadores fuertes */
+  --color-paper: #f4f0e6; /* fondo de la app */
+  --color-paper-sunken: #ebe5d7; /* zonas hundidas, segmentados, chips */
+  --color-sheet: #fbf9f4; /* hoja elevada: ejercicio, paneles */
+  --color-rule: #ddd5c3; /* líneas de cuaderno, bordes */
+  --color-rule-strong: #c9bfa9; /* bordes de inputs, separadores fuertes */
 
   /* Tinta */
-  --color-ink: #1c1b18;           /* texto principal, botón primario */
-  --color-ink-soft: #57534a;      /* texto secundario (AA sobre paper y sheet) */
-  --color-ink-faint: #8f8879;     /* solo decoración/metadatos grandes, nunca texto pequeño */
+  --color-ink: #1c1b18; /* texto principal, botón primario */
+  --color-ink-soft: #57534a; /* texto secundario (AA sobre paper y sheet) */
+  --color-ink-faint: #8f8879; /* solo decoración/metadatos grandes, nunca texto pequeño */
 
   /* Bolígrafos y resaltador */
-  --color-pen-blue: #2447a8;      /* respuestas del usuario, foco, enlaces */
-  --color-pen-red: #b42f1a;       /* error, corrección */
-  --color-pen-red-wash: #f6dfd8;  /* fondo suave de error */
-  --color-pen-green: #2d6a48;     /* acierto */
-  --color-pen-green-wash: #dceadf;/* fondo suave de acierto */
-  --color-marker: #f6d84a;        /* resaltador: campo actual / selección */
+  --color-pen-blue: #2447a8; /* respuestas del usuario, foco, enlaces */
+  --color-pen-red: #b42f1a; /* error, corrección */
+  --color-pen-red-wash: #f6dfd8; /* fondo suave de error */
+  --color-pen-green: #2d6a48; /* acierto */
+  --color-pen-green-wash: #dceadf; /* fondo suave de acierto */
+  --color-marker: #f6d84a; /* resaltador: campo actual / selección */
 
   /* Tipografía */
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
   /* Forma */
   --radius-sm: 3px;
@@ -78,23 +78,23 @@ Modo oscuro: fuera del alcance de v1. Los tokens están centralizados para poder
 
 Tres familias, cada una con un trabajo:
 
-| Familia | Uso | Notas |
-| --- | --- | --- |
+| Familia                        | Uso                                                                                           | Notas                                                                               |
+| ------------------------------ | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | **Fraunces** (serif, variable) | El verbo protagonista, títulos de pantalla, puntuaciones, y las respuestas escritas (cursiva) | Pesos 400–600. Cursiva para lo «manuscrito»: respuestas del usuario y correcciones. |
-| **Instrument Sans** | Interfaz: botones, etiquetas, descripciones, párrafos | Pesos 400–600. |
-| **JetBrains Mono** | Metadatos: contadores, ids, página del PDF, sonido `/t/ /d/ /Id/`, atajos de teclado | Siempre en mayúsculas pequeñas o tamaño reducido con `tracking` amplio. |
+| **Instrument Sans**            | Interfaz: botones, etiquetas, descripciones, párrafos                                         | Pesos 400–600.                                                                      |
+| **JetBrains Mono**             | Metadatos: contadores, ids, página del PDF, sonido `/t/ /d/ /Id/`, atajos de teclado          | Siempre en mayúsculas pequeñas o tamaño reducido con `tracking` amplio.             |
 
 Fuentes **autoalojadas** con `@fontsource-variable/*` (o `@fontsource/*` si no existe variante variable). No usar Google Fonts por CDN en la app: rompe el funcionamiento offline de la PWA. (La hoja de referencia HTML sí usa CDN porque es solo un documento.)
 
 Escala (móvil → escritorio):
 
-| Rol | Clase orientativa |
-| --- | --- |
-| Verbo del ejercicio | `font-display text-6xl md:text-8xl font-medium leading-none tracking-tight` |
-| Título de pantalla | `font-display text-4xl md:text-5xl` |
-| Respuesta del usuario | `font-display italic text-2xl md:text-3xl text-pen-blue` |
-| Etiqueta de campo | `font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft` |
-| Texto de interfaz | `font-sans text-base` (mínimo 16 px en inputs para evitar zoom en iOS) |
+| Rol                   | Clase orientativa                                                           |
+| --------------------- | --------------------------------------------------------------------------- |
+| Verbo del ejercicio   | `font-display text-6xl md:text-8xl font-medium leading-none tracking-tight` |
+| Título de pantalla    | `font-display text-4xl md:text-5xl`                                         |
+| Respuesta del usuario | `font-display italic text-2xl md:text-3xl text-pen-blue`                    |
+| Etiqueta de campo     | `font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft`           |
+| Texto de interfaz     | `font-sans text-base` (mínimo 16 px en inputs para evitar zoom en iOS)      |
 
 **Verbos largos.** El `baseForm` es literal y a veces largo («Be/ am, are, is», «Do (Does)», «Understand»). El tamaño del verbo baja según su longitud para que quepa en una o dos líneas sin cortar palabras: ≤ 6 caracteres → `text-6xl`/`md:text-8xl`; 7–10 → `text-5xl`/`md:text-7xl`; > 10 → `text-4xl`/`md:text-6xl`. Nunca truncar con «…».
 

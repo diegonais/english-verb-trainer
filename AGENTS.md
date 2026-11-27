@@ -11,32 +11,32 @@ PWA para practicar verbos regulares e irregulares en inglés a partir de un PDF 
 
 ## 2. Fuentes de verdad
 
-| Tema | Dónde | Regla |
-| --- | --- | --- |
-| Alcance y funcionalidades | Notion · página `english-verb-trainer` | No añadir funcionalidades fuera del alcance sin que el usuario lo pida. |
-| Fases, tareas y bitácora | Notion · subpágina `desarrollo` | Trabajar solo en la fase actual. Ver §4. |
-| Dataset de verbos | Notion · subpágina `dataset_json` → `src/data/verbs.json` | Copia literal. Ver §5. |
-| Diseño visual | [`docs/DESIGN.md`](docs/DESIGN.md) + [`docs/design-reference.html`](docs/design-reference.html) | Obligatorio para cualquier cambio de UI. Ver §7. |
-| Reglas para agentes | Este archivo | Si algo aquí está desactualizado, proponlo al usuario y actualízalo en el mismo cambio. |
+| Tema                      | Dónde                                                                                           | Regla                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Alcance y funcionalidades | Notion · página `english-verb-trainer`                                                          | No añadir funcionalidades fuera del alcance sin que el usuario lo pida.                 |
+| Fases, tareas y bitácora  | Notion · subpágina `desarrollo`                                                                 | Trabajar solo en la fase actual. Ver §4.                                                |
+| Dataset de verbos         | Notion · subpágina `dataset_json` → `src/data/verbs.json`                                       | Copia literal. Ver §5.                                                                  |
+| Diseño visual             | [`docs/DESIGN.md`](docs/DESIGN.md) + [`docs/design-reference.html`](docs/design-reference.html) | Obligatorio para cualquier cambio de UI. Ver §7.                                        |
+| Reglas para agentes       | Este archivo                                                                                    | Si algo aquí está desactualizado, proponlo al usuario y actualízalo en el mismo cambio. |
 
 Si una fuente contradice a otra, **para y pregunta al usuario**; no elijas por tu cuenta.
 
 ## 3. Stack (cerrado)
 
-| Pieza | Elección |
-| --- | --- |
-| UI | React 19 + TypeScript (modo `strict`) |
-| Build | Vite |
-| Estilos | Tailwind CSS v4 con `@tailwindcss/vite`; tokens vía `@theme` en `src/styles/index.css` |
-| PWA | `vite-plugin-pwa` |
-| Persistencia | `localStorage` (claves versionadas, ver §6) |
-| Voz | Web Speech API (`speechSynthesis`), con degradación si no hay voces |
-| Tests | Vitest para la lógica pura (`src/lib`) |
-| Calidad | ESLint (configuración plana de la plantilla de Vite) + Prettier |
-| Gestor de paquetes | **npm** (un solo `package-lock.json`; no usar pnpm/yarn/bun) |
-| Node | LTS actual (24.x); fijar en `.nvmrc` y en GitHub Actions |
-| Hosting | GitHub Pages vía GitHub Actions; `base: '/english-verb-trainer/'` en `vite.config.ts` |
-| Fuentes | Autoalojadas con `@fontsource-variable/*` (nunca CDN en la app) |
+| Pieza              | Elección                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| UI                 | React 19 + TypeScript (modo `strict`)                                                  |
+| Build              | Vite                                                                                   |
+| Estilos            | Tailwind CSS v4 con `@tailwindcss/vite`; tokens vía `@theme` en `src/styles/index.css` |
+| PWA                | `vite-plugin-pwa`                                                                      |
+| Persistencia       | `localStorage` (claves versionadas, ver §6)                                            |
+| Voz                | Web Speech API (`speechSynthesis`), con degradación si no hay voces                    |
+| Tests              | Vitest para la lógica pura (`src/lib`)                                                 |
+| Calidad            | oxlint (linter de la plantilla de Vite, `.oxlintrc.json`) + Prettier                   |
+| Gestor de paquetes | **npm** (un solo `package-lock.json`; no usar pnpm/yarn/bun)                           |
+| Node               | LTS actual (24.x); fijar en `.nvmrc` y en GitHub Actions                               |
+| Hosting            | GitHub Pages vía GitHub Actions; `base: '/english-verb-trainer/'` en `vite.config.ts`  |
+| Fuentes            | Autoalojadas con `@fontsource-variable/*` (nunca CDN en la app)                        |
 
 No añadas dependencias fuera de esta tabla sin preguntar. En particular, **no** introducir: librerías de estado global (Redux, Zustand…), librerías de componentes (MUI, shadcn, Chakra…), librerías de animación (Framer Motion…), CSS-in-JS, ni React Router mientras baste con estado local. Si llegara a hacer falta enrutado, usar `HashRouter` (GitHub Pages es hosting estático).
 
@@ -61,18 +61,18 @@ El contenido de `src/data/verbs.json` es una **copia literal** del PDF de clase 
 Forma del registro (tipar en `src/types/verb.ts`):
 
 ```ts
-type VerbType = 'regular' | 'irregular';
-type EdSound = '/Id/' | '/t/' | '/d/';
+type VerbType = 'regular' | 'irregular'
+type EdSound = '/Id/' | '/t/' | '/d/'
 
 interface Verb {
-  id: number;               // 1..223, único
-  type: VerbType;
-  baseForm: string;         // texto literal del PDF
-  simplePast: string[];     // variantes válidas, ≥ 1
-  pastParticiple: string[]; // variantes válidas, ≥ 1
-  translations: string[];   // ≥ 1
-  edSound: EdSound | null;  // solo regulares
-  sourcePage: number;       // página del PDF (1–5)
+  id: number // 1..223, único
+  type: VerbType
+  baseForm: string // texto literal del PDF
+  simplePast: string[] // variantes válidas, ≥ 1
+  pastParticiple: string[] // variantes válidas, ≥ 1
+  translations: string[] // ≥ 1
+  edSound: EdSound | null // solo regulares
+  sourcePage: number // página del PDF (1–5)
 }
 ```
 
@@ -119,18 +119,20 @@ Lee [`docs/DESIGN.md`](docs/DESIGN.md) antes de tocar cualquier UI. Resumen no n
 
 ## 8. Comandos
 
-> Se completarán al terminar la fase 1. Hasta entonces, no existen.
-
 ```bash
 npm install
-npm run dev        # servidor local
-npm run build      # tsc + build de producción
-npm run preview    # servir dist/
-npm run lint
-npm run test       # vitest
+npm run dev            # servidor local (http://localhost:5173/english-verb-trainer/)
+npm run build          # tsc -b + build de producción en dist/
+npm run preview        # servir dist/
+npm run lint           # oxlint
+npm run typecheck      # tsc -b sin build
+npm run test           # vitest run
+npm run test:watch     # vitest en modo observación
+npm run format         # prettier --write .
+npm run format:check   # prettier --check .
 ```
 
-Antes de dar por terminado un cambio de código: `npm run lint`, `npm run test` y `npm run build` deben pasar. Si alguno falla, dilo explícitamente con la salida.
+Antes de dar por terminado un cambio de código: `npm run format:check`, `npm run lint`, `npm run test` y `npm run build` deben pasar sin errores. Si alguno falla, dilo explícitamente con la salida.
 
 ## 9. Git
 

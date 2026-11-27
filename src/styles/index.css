@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Design tokens — source of truth: docs/DESIGN.md §2. Do not add raw hex values elsewhere. */
+@theme {
+  /* Disable Tailwind's default palette: only project tokens are allowed. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Paper */
+  --color-paper: #f4f0e6;
+  --color-paper-sunken: #ebe5d7;
+  --color-sheet: #fbf9f4;
+  --color-rule: #ddd5c3;
+  --color-rule-strong: #c9bfa9;
+
+  /* Ink */
+  --color-ink: #1c1b18;
+  --color-ink-soft: #57534a;
+  --color-ink-faint: #8f8879;
+
+  /* Pens and marker */
+  --color-pen-blue: #2447a8;
+  --color-pen-red: #b42f1a;
+  --color-pen-red-wash: #f6dfd8;
+  --color-pen-green: #2d6a48;
+  --color-pen-green-wash: #dceadf;
+  --color-marker: #f6d84a;
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Shape */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --shadow-sheet: 0 1px 0 var(--color-rule), 0 18px 32px -24px rgb(28 27 24 / 0.35);
+
+  /* Motion */
+  --ease-pen: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pen-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
