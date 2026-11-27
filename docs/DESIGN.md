@@ -114,13 +114,18 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Segmentado** (10 / 20 / 50, Formas / Traducción): contenedor `paper-sunken`, opción activa `bg-ink text-paper`.
 - **Marcas de progreso (tally)**: una raya vertical por ejercicio de la sesión. Pendiente `rule-strong`, actual `marker`, acierto `pen-green`, error `pen-red`. Sustituye a la barra de progreso.
 - **Chip de metadato**: mono, `paper-sunken`, para `IRREGULAR`, `REGULAR`, `/t/`, `PÁG. 3`.
+- **Resumen de progreso**: lista de definiciones separada por líneas `rule`, cifras en Fraunces y etiquetas mono; listado de verbos con el nivel escrito. Sin tarjetas ni gráficos decorativos.
+- **Selector fonético**: variante del campo de respuesta mediante `select` nativo, con opciones `/t/`, `/d/` y `/Id/`, etiqueta y foco visibles.
+- **Acción de pronunciación**: botón terciario «Escuchar», disponible tras responder; mensaje textual cuando no haya una voz inglesa disponible.
 
 ## 5. Layout
 
 - **Mobile-first.** Diseñar a 360–390 px y escalar. Contenedor principal `max-w-xl` centrado; en escritorio la hoja de ejercicio puede ir hasta `max-w-2xl`.
 - Márgenes laterales `px-5` en móvil, `px-8` desde `md`.
 - Acción primaria al alcance del pulgar: en móvil, fija en la parte inferior con `pb-[env(safe-area-inset-bottom)]`.
-- Una tarea por pantalla: Inicio (elegir modo) → Ejercicio → Resultados. Sin barras laterales ni dashboards en v1.
+- Una tarea por pantalla: Inicio (elegir modo) → Ejercicio → Resultados; acceso a una pantalla de progreso desde Inicio. Sin barras laterales ni dashboards en v1.
+
+Los modos Práctica, Examen, Errores y Revisiones usan el segmentado existente. En examen, no se revelan soluciones, marcas de acierto/error ni pronunciación hasta terminar.
 
 ## 6. Interacción y movimiento
 

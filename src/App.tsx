@@ -2,6 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { Home } from './features/home/Home'
 import { Practice } from './features/practice/Practice'
 import { Results } from './features/results/Results'
+import { Progress } from './features/progress/Progress'
+import {
+  defaultSettings,
+  emptyProgress,
+  isSettings,
+  isProgress,
+  practicePool,
+  recordResults,
+} from './lib/progress'
+import { readStored, writeStored, storageKeys } from './lib/storage'
 import {
   createPractice,
   type Exercise,
@@ -11,7 +21,14 @@ import {
 import { verbs } from './lib/verbs'
 
 export function App() {
-  const [screen, setScreen] = useState<'home' | 'practice' | 'results'>('home')
+  const [screen, setScreen] = useState<'home' | 'practice' | 'results' | 'progress'>('home')
+  const [settings, setSettings] = useState(() =>
+    readStored(storageKeys.preferences, defaultSettings, isSettings),
+  )
+  const [progress, setProgress] = useState(() =>
+    readStored(storageKeys.progress, emptyProgress(), isProgress),
+  )
+  const [storageFailed, setStorageFailed] = useState(false)
   const [exercises, setExercises] = useState<Exercise[]>([])
   const [results, setResults] = useState<ExerciseResult[]>([])
   const main = useRef<HTMLElement>(null)
@@ -19,8 +36,10 @@ export function App() {
     window.scrollTo(0, 0)
     if (screen === 'home') main.current?.focus()
   }, [screen])
-  function start(settings: PracticeSettings) {
-    setExercises(createPractice(verbs, settings))
+  function start(selected: PracticeSettings) {
+    const pool = practicePool(verbs, selected, progress, Date.now())
+    if (!pool.length) return
+    setExercises(createPractice(pool, selected))
     setResults([])
     setScreen('practice')
   }
@@ -35,18 +54,57 @@ export function App() {
           Verb Trainer <span className="ml-2 font-mono text-xs text-ink-soft not-italic">EVT</span>
         </p>
       </header>
-      {screen === 'home' && <Home onStart={start} />}
+      {storageFailed && (
+        <p role="status" className="mb-4 border-l-2 border-pen-red pl-3 text-sm">
+          No se pudieron guardar los datos. Puedes seguir practicando, pero los últimos cambios se
+          perderán al cerrar o recargar.
+        </p>
+      )}
+      {screen === 'home' && (
+        <Home
+          onStart={start}
+          settings={settings}
+          onSettingsChange={(next) => {
+            setSettings(next)
+            if (!writeStored(storageKeys.preferences, next)) setStorageFailed(true)
+          }}
+          progress={progress}
+          onProgress={() => setScreen('progress')}
+        />
+      )}
+      {screen === 'progress' && <Progress progress={progress} onBack={() => setScreen('home')} />}
       {screen === 'practice' && (
         <Practice
           exercises={exercises}
+          exam={settings.mode === 'exam'}
           onExit={() => setScreen('home')}
           onFinish={(completed) => {
             setResults(completed)
+            const next = recordResults(progress, completed, Date.now())
+            setProgress(next)
+            if (!writeStored(storageKeys.progress, next)) setStorageFailed(true)
             setScreen('results')
           }}
         />
       )}
-      {screen === 'results' && <Results results={results} onRestart={() => setScreen('home')} />}
+      {screen === 'results' && (
+        <Results
+          results={results}
+          onRestart={() => setScreen('home')}
+          onReview={() => {
+            const failed = results
+              .filter((result) => !result.correct)
+              .map((result) => result.exercise)
+            if (!failed.length) return
+            const reviewSettings = { ...settings, mode: 'review' as const }
+            setSettings(reviewSettings)
+            if (!writeStored(storageKeys.preferences, reviewSettings)) setStorageFailed(true)
+            setExercises(failed)
+            setResults([])
+            setScreen('practice')
+          }}
+        />
+      )}
     </main>
   )
 }

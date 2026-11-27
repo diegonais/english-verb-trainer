@@ -1,11 +1,12 @@
 import type { Verb } from '../types/verb'
 
-export type AnswerField = 'baseForm' | 'simplePast' | 'pastParticiple' | 'translations'
+export type AnswerField = 'baseForm' | 'simplePast' | 'pastParticiple' | 'translations' | 'edSound'
 export const fieldLabels: Record<AnswerField, string> = {
   baseForm: 'Forma base',
   simplePast: 'Pasado simple',
   pastParticiple: 'Participio pasado',
   translations: 'Traducción',
+  edSound: 'Sonido de -ed',
 }
 
 export function normalize(value: string, translation = false): string {
@@ -29,6 +30,7 @@ const translationAlternatives: Record<string, string[]> = {
 }
 
 export function solutions(verb: Verb, field: AnswerField): string[] {
+  if (field === 'edSound') return verb.edSound ? [verb.edSound] : []
   return field === 'baseForm' ? [verb.baseForm] : verb[field]
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Sheet } from '../../components/ui/Sheet'
 import { AnswerField } from '../../components/ui/AnswerField'
+import { Pronunciation } from '../../components/ui/Pronunciation'
 import { evaluateExercise, type Exercise, type ExerciseResult } from '../../lib/practice'
 import { fieldLabels, solutions, type AnswerField as Field } from '../../lib/validation'
 
@@ -9,10 +10,12 @@ export function Practice({
   exercises,
   onFinish,
   onExit,
+  exam = false,
 }: {
   exercises: Exercise[]
   onFinish: (results: ExerciseResult[]) => void
   onExit: () => void
+  exam?: boolean
 }) {
   const [results, setResults] = useState<ExerciseResult[]>([])
   const [answers, setAnswers] = useState<Partial<Record<Field, string>>>({})
@@ -48,13 +51,24 @@ export function Practice({
           <span
             key={item.verb.id}
             aria-hidden="true"
-            className={`h-5 w-1 ${index === results.length ? (checked ? (checked.correct ? 'bg-pen-green' : 'bg-pen-red') : 'bg-marker outline outline-ink') : index < results.length ? (results[index].correct ? 'bg-pen-green' : 'bg-pen-red') : 'bg-rule-strong'}`}
+            className={`h-5 w-1 ${index === results.length ? (checked && !exam ? (checked.correct ? 'bg-pen-green' : 'bg-pen-red') : 'bg-marker outline outline-ink') : index < results.length ? (exam ? 'bg-ink' : results[index].correct ? 'bg-pen-green' : 'bg-pen-red') : 'bg-rule-strong'}`}
           />
         ))}
       </div>
       <form
         onSubmit={(event) => {
           event.preventDefault()
+          if (exam) {
+            const completed = [...results, evaluateExercise(exercise, answers)]
+            if (completed.length === exercises.length) {
+              onFinish(completed)
+              return
+            }
+            setResults(completed)
+            setAnswers({})
+            window.scrollTo(0, 0)
+            return
+          }
           if (!checked) {
             setChecked(evaluateExercise(exercise, answers))
             return
@@ -85,15 +99,18 @@ export function Practice({
             {title}
           </h1>
           <p className="mb-6 text-sm text-ink-soft">
-            {hidden.includes('translations')
-              ? 'Escribe un significado en español.'
-              : hidden.includes('baseForm') && hidden.length === 1
-                ? 'Escribe la forma base en inglés.'
-                : 'Completa las formas que faltan.'}
+            {hidden.includes('edSound')
+              ? 'Elige el sonido de la terminación -ed según el PDF.'
+              : hidden.includes('translations')
+                ? 'Escribe un significado en español.'
+                : hidden.includes('baseForm') && hidden.length === 1
+                  ? 'Escribe la forma base en inglés.'
+                  : 'Completa las formas que faltan.'}
           </p>
           <div key={verb.id}>
-            {(['baseForm', 'simplePast', 'pastParticiple', 'translations'] as const).map(
+            {(['baseForm', 'simplePast', 'pastParticiple', 'translations', 'edSound'] as const).map(
               (field) => {
+                if (field === 'edSound' && !hidden.includes(field)) return null
                 if (hidden.includes(field))
                   return (
                     <AnswerField
@@ -128,20 +145,27 @@ export function Practice({
             )}
           </div>
         </Sheet>
+        {checked && !exam && <Pronunciation verb={verb} />}
         <p role="status" aria-live="polite" className="mt-4 min-h-6 text-sm">
-          {checked
-            ? checked.correct
-              ? '✓ Todas las respuestas son correctas.'
-              : 'Revisa las soluciones antes de continuar.'
-            : 'Se acepta cualquiera de las variantes del PDF.'}
+          {exam
+            ? 'Las respuestas se corregirán al terminar el examen.'
+            : checked
+              ? checked.correct
+                ? '✓ Todas las respuestas son correctas.'
+                : 'Revisa las soluciones antes de continuar.'
+              : 'Se acepta cualquiera de las variantes del PDF.'}
         </p>
         <div className="action-footer">
           <Button ref={nextButton} type="submit">
-            {checked
+            {exam
               ? results.length + 1 === exercises.length
-                ? 'Ver resultados'
-                : 'Siguiente'
-              : 'Comprobar'}
+                ? 'Terminar examen'
+                : 'Guardar y seguir'
+              : checked
+                ? results.length + 1 === exercises.length
+                  ? 'Ver resultados'
+                  : 'Siguiente'
+                : 'Comprobar'}
             <span className="ml-3 hidden font-mono text-xs md:inline">Enter</span>
           </Button>
         </div>

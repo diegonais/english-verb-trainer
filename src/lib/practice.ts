@@ -5,7 +5,8 @@ import { validateAnswer, type AnswerField } from './validation'
 export interface PracticeSettings {
   filter: 'regular' | 'irregular' | 'mixed'
   count: number
-  activity: 'forms' | 'translation'
+  activity: 'forms' | 'translation' | 'phonetics'
+  mode?: 'practice' | 'exam' | 'review' | 'spaced'
 }
 export interface Exercise {
   verb: Verb
@@ -27,17 +28,21 @@ export function createPractice(
   settings: PracticeSettings,
   random: () => number = Math.random,
 ): Exercise[] {
-  return selectVerbs(source, settings.filter, settings.count, random).map((verb) => {
+  const eligible =
+    settings.activity === 'phonetics' ? source.filter((verb) => verb.type === 'regular') : source
+  return selectVerbs(eligible, settings.filter, settings.count, random).map((verb) => {
     const hidden: AnswerField[] =
-      settings.activity === 'translation'
-        ? [random() < 0.5 ? 'translations' : 'baseForm']
-        : (
-            [
-              ['simplePast', 'pastParticiple'],
-              ['baseForm', 'pastParticiple'],
-              ['baseForm', 'simplePast'],
-            ] satisfies AnswerField[][]
-          )[Math.floor(random() * 3)]
+      settings.activity === 'phonetics'
+        ? ['edSound']
+        : settings.activity === 'translation'
+          ? [random() < 0.5 ? 'translations' : 'baseForm']
+          : (
+              [
+                ['simplePast', 'pastParticiple'],
+                ['baseForm', 'pastParticiple'],
+                ['baseForm', 'simplePast'],
+              ] satisfies AnswerField[][]
+            )[Math.floor(random() * 3)]
     return { verb, hidden }
   })
 }

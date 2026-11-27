@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { Button } from '../../components/ui/Button'
+import { Pronunciation } from '../../components/ui/Pronunciation'
 import { summarizeResults, type ExerciseResult } from '../../lib/practice'
 import { fieldLabels, solutions } from '../../lib/validation'
 
 export function Results({
   results,
   onRestart,
+  onReview,
 }: {
   results: ExerciseResult[]
   onRestart: () => void
+  onReview: () => void
 }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -36,38 +39,52 @@ export function Results({
           <dd className="font-display text-3xl text-pen-red">{summary.incorrect}</dd>
         </div>
       </dl>
-      <h2 className="mt-8 font-display text-2xl">
-        {summary.incorrect ? 'Para revisar' : 'Todo correcto'}
-      </h2>
+      <h2 className="mt-8 font-display text-2xl">Respuestas de la sesión</h2>
       {!summary.incorrect && (
         <p className="mt-2 text-ink-soft">Has completado todos los verbos de esta sesión.</p>
       )}
       <ul className="mt-3">
-        {results
-          .filter((result) => !result.correct)
-          .map(({ exercise, fields }) => (
-            <li key={exercise.verb.id} className="border-b border-rule py-4">
-              <p className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-display text-2xl">{exercise.verb.baseForm}</span>
-                <span className="meta">Pág. {exercise.verb.sourcePage}</span>
+        {results.map(({ exercise, fields }) => (
+          <li key={exercise.verb.id} className="border-b border-rule py-4">
+            <p className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-display text-2xl">{exercise.verb.baseForm}</span>
+              <span className="meta">Pág. {exercise.verb.sourcePage}</span>
+            </p>
+            {fields.map(({ field, answer, correct }) => (
+              <p key={field} className="mt-2 text-sm break-words">
+                {fieldLabels[field]}:{' '}
+                {correct ? (
+                  <span className="text-pen-green">✓ {answer}</span>
+                ) : (
+                  <s className="text-pen-red">{answer || 'Sin respuesta'}</s>
+                )}
+                <span
+                  className={`font-display text-xl ${correct ? 'text-pen-green' : 'text-pen-red'}`}
+                >
+                  {' '}
+                  → {solutions(exercise.verb, field).join(' / ')}
+                </span>
               </p>
-              {fields
-                .filter((field) => !field.correct)
-                .map(({ field, answer }) => (
-                  <p key={field} className="mt-2 text-sm break-words">
-                    {fieldLabels[field]}:{' '}
-                    <s className="text-pen-red">{answer || 'Sin respuesta'}</s>
-                    <span className="font-display text-xl text-pen-red">
-                      {' '}
-                      → {solutions(exercise.verb, field).join(' / ')}
-                    </span>
-                  </p>
-                ))}
-            </li>
-          ))}
+            ))}
+            <Pronunciation verb={exercise.verb} />
+          </li>
+        ))}
       </ul>
       <div className="action-footer">
-        <Button onClick={onRestart}>Nueva sesión</Button>
+        {summary.incorrect ? (
+          <>
+            <Button onClick={onReview}>Repasar {summary.incorrect} errores</Button>
+            <button
+              type="button"
+              onClick={onRestart}
+              className="mt-2 min-h-11 w-full rounded-sm border border-ink"
+            >
+              Nueva sesión
+            </button>
+          </>
+        ) : (
+          <Button onClick={onRestart}>Nueva sesión</Button>
+        )}
       </div>
     </>
   )
