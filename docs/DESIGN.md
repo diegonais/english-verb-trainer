@@ -1,0 +1,137 @@
+# Diseño — English Verb Trainer
+
+> Fuente de verdad del diseño visual. Si un cambio de UI contradice este documento, se actualiza primero este documento (con acuerdo del usuario) y después el código.
+> Referencia visual navegable: [`docs/design-reference.html`](./design-reference.html) (ábrelo en el navegador).
+
+## 1. Concepto: «cuaderno corregido»
+
+La app se comporta como un cuaderno de estudio que un profesor corrige. Cada color es una herramienta real de escritorio y tiene **un único significado**:
+
+| Herramienta | Significado en la app | Token |
+| --- | --- | --- |
+| Tinta negra | Contenido impreso: verbos, títulos, acciones primarias | `ink` |
+| Bolígrafo azul | Lo que escribe el usuario (sus respuestas) y el foco | `pen-blue` |
+| Resaltador amarillo | Lo que hay que completar ahora / la opción seleccionada | `marker` |
+| Bolígrafo rojo | Errores y la corrección del profesor | `pen-red` |
+| Bolígrafo verde | Respuesta correcta / dominio | `pen-green` |
+| Papel | Fondos y superficies | `paper`, `sheet`, `paper-sunken` |
+
+Regla de oro: **no se usa un color fuera de su significado**. Nada de rojo decorativo, nada de verde para botones genéricos, nada de amarillo como fondo de página.
+
+### Lo que este diseño evita a propósito (anti «IA genérica»)
+
+- Degradados morados/azules, glassmorphism, blobs, brillos de neón.
+- Rejillas de 3 tarjetas idénticas con icono + título + texto.
+- Emojis como iconografía; iconos decorativos que no aportan información.
+- Sombras grandes difusas y `rounded-2xl` en todo.
+- Textos de marketing («¡Domina el inglés con IA!»). El tono es de profesor: breve y concreto.
+- Usar una sola familia sans para todo.
+
+## 2. Tokens
+
+Se implementan como variables CSS en `src/styles/index.css` mediante `@theme` de Tailwind CSS v4. **Nunca** se escriben valores hex sueltos en componentes; siempre clases o variables del tema.
+
+```css
+@import "tailwindcss";
+
+@theme {
+  /* Papel */
+  --color-paper: #f4f0e6;         /* fondo de la app */
+  --color-paper-sunken: #ebe5d7;  /* zonas hundidas, segmentados, chips */
+  --color-sheet: #fbf9f4;         /* hoja elevada: ejercicio, paneles */
+  --color-rule: #ddd5c3;          /* líneas de cuaderno, bordes */
+  --color-rule-strong: #c9bfa9;   /* bordes de inputs, separadores fuertes */
+
+  /* Tinta */
+  --color-ink: #1c1b18;           /* texto principal, botón primario */
+  --color-ink-soft: #57534a;      /* texto secundario (AA sobre paper y sheet) */
+  --color-ink-faint: #8f8879;     /* solo decoración/metadatos grandes, nunca texto pequeño */
+
+  /* Bolígrafos y resaltador */
+  --color-pen-blue: #2447a8;      /* respuestas del usuario, foco, enlaces */
+  --color-pen-red: #b42f1a;       /* error, corrección */
+  --color-pen-red-wash: #f6dfd8;  /* fondo suave de error */
+  --color-pen-green: #2d6a48;     /* acierto */
+  --color-pen-green-wash: #dceadf;/* fondo suave de acierto */
+  --color-marker: #f6d84a;        /* resaltador: campo actual / selección */
+
+  /* Tipografía */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Forma */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --shadow-sheet: 0 1px 0 var(--color-rule), 0 18px 32px -24px rgb(28 27 24 / 0.35);
+
+  /* Movimiento */
+  --ease-pen: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+```
+
+Contraste comprobado (WCAG AA texto normal ≥ 4.5:1) sobre `paper` y `sheet`: `ink`, `ink-soft`, `pen-blue`, `pen-red`, `pen-green`. `ink-faint` **no** cumple para texto pequeño: solo para decoración, líneas o números ≥ 24 px.
+
+Modo oscuro: fuera del alcance de v1. Los tokens están centralizados para poder añadir una variante «pizarra» más adelante sin tocar componentes.
+
+## 3. Tipografía
+
+Tres familias, cada una con un trabajo:
+
+| Familia | Uso | Notas |
+| --- | --- | --- |
+| **Fraunces** (serif, variable) | El verbo protagonista, títulos de pantalla, puntuaciones, y las respuestas escritas (cursiva) | Pesos 400–600. Cursiva para lo «manuscrito»: respuestas del usuario y correcciones. |
+| **Instrument Sans** | Interfaz: botones, etiquetas, descripciones, párrafos | Pesos 400–600. |
+| **JetBrains Mono** | Metadatos: contadores, ids, página del PDF, sonido `/t/ /d/ /Id/`, atajos de teclado | Siempre en mayúsculas pequeñas o tamaño reducido con `tracking` amplio. |
+
+Fuentes **autoalojadas** con `@fontsource-variable/*` (o `@fontsource/*` si no existe variante variable). No usar Google Fonts por CDN en la app: rompe el funcionamiento offline de la PWA. (La hoja de referencia HTML sí usa CDN porque es solo un documento.)
+
+Escala (móvil → escritorio):
+
+| Rol | Clase orientativa |
+| --- | --- |
+| Verbo del ejercicio | `font-display text-6xl md:text-8xl font-medium leading-none tracking-tight` |
+| Título de pantalla | `font-display text-4xl md:text-5xl` |
+| Respuesta del usuario | `font-display italic text-2xl md:text-3xl text-pen-blue` |
+| Etiqueta de campo | `font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft` |
+| Texto de interfaz | `font-sans text-base` (mínimo 16 px en inputs para evitar zoom en iOS) |
+
+**Verbos largos.** El `baseForm` es literal y a veces largo («Be/ am, are, is», «Do (Does)», «Understand»). El tamaño del verbo baja según su longitud para que quepa en una o dos líneas sin cortar palabras: ≤ 6 caracteres → `text-6xl`/`md:text-8xl`; 7–10 → `text-5xl`/`md:text-7xl`; > 10 → `text-4xl`/`md:text-6xl`. Nunca truncar con «…».
+
+## 4. Componentes base
+
+Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
+
+- **Sheet (hoja)**: superficie `bg-sheet` con `shadow-sheet`, `rounded-md`, borde `rule`. En la pantalla de ejercicio lleva líneas de cuaderno (`repeating-linear-gradient` con `rule`) y una línea de margen vertical en `pen-red` al 25 % de opacidad. No anidar hojas.
+- **Campo de respuesta**: sin caja; solo una línea inferior `rule-strong` sobre el renglón. El texto del usuario va en Fraunces cursiva `pen-blue`. El campo activo se marca con un trazo de resaltador `marker` detrás de la etiqueta. Foco visible: línea inferior `pen-blue` de 2 px.
+- **Estados de corrección**:
+  - Correcto: palabra en `pen-green` + marca ✓ dibujada (SVG con trazo), fondo opcional `pen-green-wash`.
+  - Incorrecto: respuesta del usuario tachada en `pen-red` y la respuesta correcta escrita al lado en Fraunces cursiva `pen-red`. Se muestran **todas** las variantes válidas del dataset (p. ej. «Borne / Born»).
+  - Nunca se comunica el estado solo con color: siempre hay tachado, ✓ o texto.
+- **Botón primario**: `bg-ink text-paper`, `rounded-sm`, altura ≥ 48 px, texto sans semibold. Acompaña un atajo en mono (`Enter`) en escritorio. Uno por pantalla.
+- **Botón secundario**: borde `ink` 1 px, fondo transparente. Botón terciario: texto subrayado.
+- **Lista de modos**: filas tipo ficha de índice (número mono `01`, título en serif, descripción sans, contador mono a la derecha), separadas por `rule`. La seleccionada lleva resaltador detrás del título y un marcador lateral `ink`. Nunca tarjetas con iconos.
+- **Segmentado** (10 / 20 / 50, Formas / Traducción): contenedor `paper-sunken`, opción activa `bg-ink text-paper`.
+- **Marcas de progreso (tally)**: una raya vertical por ejercicio de la sesión. Pendiente `rule-strong`, actual `marker`, acierto `pen-green`, error `pen-red`. Sustituye a la barra de progreso.
+- **Chip de metadato**: mono, `paper-sunken`, para `IRREGULAR`, `REGULAR`, `/t/`, `PÁG. 3`.
+
+## 5. Layout
+
+- **Mobile-first.** Diseñar a 360–390 px y escalar. Contenedor principal `max-w-xl` centrado; en escritorio la hoja de ejercicio puede ir hasta `max-w-2xl`.
+- Márgenes laterales `px-5` en móvil, `px-8` desde `md`.
+- Acción primaria al alcance del pulgar: en móvil, fija en la parte inferior con `pb-[env(safe-area-inset-bottom)]`.
+- Una tarea por pantalla: Inicio (elegir modo) → Ejercicio → Resultados. Sin barras laterales ni dashboards en v1.
+
+## 6. Interacción y movimiento
+
+- Flujo con teclado completo: `Enter` comprueba; `Enter` otra vez pasa al siguiente. `Tab` recorre los campos en orden.
+- El foco va automáticamente al primer campo oculto al cargar cada ejercicio.
+- Duraciones 120–220 ms con `--ease-pen`. Animaciones permitidas: trazo del ✓ y del tachado, aparición de la corrección, avance de la marca de progreso. Nada de rebotes, confeti ni transiciones de página largas.
+- Respetar `prefers-reduced-motion`: sin animaciones de trazo, cambios instantáneos.
+- Objetivos táctiles ≥ 44 × 44 px.
+
+## 7. Voz y textos
+
+- Interfaz en **español**; contenido de verbos en inglés tal como viene del PDF.
+- Frases cortas, imperativas y concretas: «Completa las formas», «Comprobar», «Siguiente», «Repasar 3 errores».
+- Mostrar el contenido del dataset **literal** (mayúsculas, barras, paréntesis: «Be/ am, are, is», «Do (Does)»).
