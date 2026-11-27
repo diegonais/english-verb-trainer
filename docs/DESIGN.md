@@ -117,6 +117,7 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Resumen de progreso**: lista de definiciones separada por líneas `rule`, cifras en Fraunces y etiquetas mono; listado de verbos con el nivel escrito. Sin tarjetas ni gráficos decorativos.
 - **Selector fonético**: variante del campo de respuesta mediante `select` nativo, con opciones `/t/`, `/d/` y `/Id/`, etiqueta y foco visibles.
 - **Acción de pronunciación**: botón terciario «Escuchar», disponible tras responder; mensaje textual cuando no haya una voz inglesa disponible.
+- **Aviso PWA**: bloque en flujo normal con borde `rule`, texto `ink-soft` y acciones secundarias de al menos 44 px. En Inicio informa de la disponibilidad offline o de una nueva versión; actualizar requiere una acción explícita y no interrumpe ejercicios. Sin modal ni superposición.
 
 ## 5. Layout
 

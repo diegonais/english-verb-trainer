@@ -3,6 +3,7 @@ import { Home } from './features/home/Home'
 import { Practice } from './features/practice/Practice'
 import { Results } from './features/results/Results'
 import { Progress } from './features/progress/Progress'
+import { PwaStatus } from './features/pwa/PwaStatus'
 import {
   defaultSettings,
   emptyProgress,
@@ -54,6 +55,7 @@ export function App() {
           Verb Trainer <span className="ml-2 font-mono text-xs text-ink-soft not-italic">EVT</span>
         </p>
       </header>
+      <PwaStatus visible={screen === 'home'} />
       {storageFailed && (
         <p role="status" className="mb-4 border-l-2 border-pen-red pl-3 text-sm">
           No se pudieron guardar los datos. Puedes seguir practicando, pero los últimos cambios se
