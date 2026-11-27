@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "verify:build": "node scripts/verify-build.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
