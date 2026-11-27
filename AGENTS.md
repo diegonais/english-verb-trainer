@@ -137,7 +137,12 @@ Antes de dar por terminado un cambio de código: `npm run format:check`, `npm ru
 ## 9. Git
 
 - Rama principal: `main`. Despliegue automático desde `main` (fase 5).
-- Mensajes con Conventional Commits, en español: `feat: selección de modo regular/irregular`, `fix: …`, `chore: …`, `docs: …`, `test: …`.
+- Mensajes con Conventional Commits completos y en español:
+  - Título `tipo(ámbito): descripción`, siempre con ámbito. Ejemplos: `feat(practice): selección de modo regular/irregular`, `fix(validation): …`, `docs(design): …`, `test(lib): …`, `chore(deps): …`.
+  - Cuerpo con una línea de propósito y una lista de lo realizado.
+  - Describe qué se hizo, nunca la fase o etapa de planificación (nada de «fase 1», «sprint», etc.).
+  - Sin firmas ni líneas `Co-Authored-By` de herramientas de IA.
+- Autor de los commits: `diegonais` (configurado en el `git config` local del repositorio; no cambiarlo).
 - No hacer commit ni push salvo que el usuario lo pida.
 - No subir secretos, `.env`, datos personales ni el PDF original.
 
