@@ -65,3 +65,29 @@
     }
   }
 }
+
+@layer components {
+  .meta {
+    @apply font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase;
+  }
+
+  .action-footer {
+    @apply fixed inset-x-0 bottom-0 z-10 border-t border-rule bg-paper px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:static md:mt-8 md:border-0 md:px-0;
+  }
+
+  .action-footer > * {
+    @apply mx-auto max-w-xl;
+  }
+
+  .notebook {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 22px,
+        color-mix(in srgb, var(--color-pen-red) 25%, transparent) 22px,
+        color-mix(in srgb, var(--color-pen-red) 25%, transparent) 23px,
+        transparent 23px
+      ),
+      repeating-linear-gradient(transparent 0 39px, var(--color-rule) 39px 40px);
+  }
+}

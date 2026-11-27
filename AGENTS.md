@@ -81,7 +81,7 @@ interface Verb {
 - Comparación tolerante: `trim`, espacios internos colapsados, sin distinguir mayúsculas.
 - Una respuesta es correcta si coincide con **cualquiera** de las variantes del array.
 - Al mostrar la solución, enseñar **todas** las variantes.
-- Decisiones pendientes que se resuelven con el usuario en la fase 2 (no las decidas tú): cómo validar `baseForm` con textos compuestos («Be/ am, are, is», «Do (Does)»); si las traducciones ignoran tildes; cómo tratar traducciones de una sola cadena con dos palabras («Traer Llevar»).
+- Decisiones acordadas con el usuario: aceptar cada forma base compuesta por separado (be/am/are/is, do/does); ignorar tildes en traducciones; aceptar cada significado por separado en cadenas como «Traer Llevar». Mantener expresiones completas como «Dar zancadas» y mostrar siempre las soluciones literales del dataset.
 
 ## 6. Arquitectura y convenciones de código
 

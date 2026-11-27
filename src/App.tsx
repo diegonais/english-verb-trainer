@@ -1,19 +1,52 @@
-import { getVerbsByType, verbs } from './lib/verbs'
+import { useEffect, useRef, useState } from 'react'
+import { Home } from './features/home/Home'
+import { Practice } from './features/practice/Practice'
+import { Results } from './features/results/Results'
+import {
+  createPractice,
+  type Exercise,
+  type ExerciseResult,
+  type PracticeSettings,
+} from './lib/practice'
+import { verbs } from './lib/verbs'
 
-// Phase 1 placeholder: confirms tokens, fonts and dataset are wired. Replaced in phase 2.
 export function App() {
-  const irregularCount = getVerbsByType('irregular').length
-  const regularCount = getVerbsByType('regular').length
-
+  const [screen, setScreen] = useState<'home' | 'practice' | 'results'>('home')
+  const [exercises, setExercises] = useState<Exercise[]>([])
+  const [results, setResults] = useState<ExerciseResult[]>([])
+  const main = useRef<HTMLElement>(null)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (screen === 'home') main.current?.focus()
+  }, [screen])
+  function start(settings: PracticeSettings) {
+    setExercises(createPractice(verbs, settings))
+    setResults([])
+    setScreen('practice')
+  }
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12 md:px-8">
-      <p className="font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
-        {verbs.length} verbos · {irregularCount} irregulares · {regularCount} regulares
-      </p>
-      <h1 className="mt-3 font-display text-5xl leading-none font-medium tracking-tight md:text-7xl">
-        Verb <em className="text-ink-soft">Trainer</em>
-      </h1>
-      <p className="mt-4 text-ink-soft">Base del proyecto lista. La práctica llega en la fase 2.</p>
+    <main
+      ref={main}
+      tabIndex={-1}
+      className="mx-auto min-h-dvh max-w-xl px-5 pt-6 pb-32 md:px-8 md:pt-10 md:pb-12"
+    >
+      <header className="mb-8 border-b border-rule pb-4">
+        <p className="font-display text-xl italic">
+          Verb Trainer <span className="ml-2 font-mono text-xs text-ink-soft not-italic">EVT</span>
+        </p>
+      </header>
+      {screen === 'home' && <Home onStart={start} />}
+      {screen === 'practice' && (
+        <Practice
+          exercises={exercises}
+          onExit={() => setScreen('home')}
+          onFinish={(completed) => {
+            setResults(completed)
+            setScreen('results')
+          }}
+        />
+      )}
+      {screen === 'results' && <Results results={results} onRestart={() => setScreen('home')} />}
     </main>
   )
 }
