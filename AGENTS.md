@@ -139,6 +139,12 @@ Antes de dar por terminado un cambio de código: `npm run lint`, `npm run test` 
 - No hacer commit ni push salvo que el usuario lo pida.
 - No subir secretos, `.env`, datos personales ni el PDF original.
 
+## 9.1 Licencia
+
+- El código está bajo licencia MIT ([`LICENSE`](LICENSE)), a nombre de diegonais.
+- El dataset de verbos es **material de clase**: pertenece a sus autores y queda excluido de la licencia MIT (ver la sección «Contenido excluido» de `LICENSE`). No cambies la licencia ni elimines esa exclusión, y no presentes el dataset como contenido propio del proyecto (README, `package.json`, manifiesto PWA, etc.).
+- `package.json` debe declarar `"license": "MIT"`.
+
 ## 10. Límites
 
 - No añadir backend, autenticación, analítica, Supabase ni servicios externos (previsto solo como posible futuro).
