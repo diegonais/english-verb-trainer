@@ -20,8 +20,7 @@ Se publica exclusivamente `dist/`, nunca el repositorio completo.
 5. Comprobar que los trabajos de validación y publicación terminan correctamente.
 6. Abrir la URL devuelta por el trabajo de publicación.
 
-URL prevista: [English Verb Trainer](https://diegonais.github.io/english-verb-trainer/).
-Su publicación y disponibilidad deben comprobarse después del despliegue.
+URL publicada: [English Verb Trainer](https://diegonais.github.io/english-verb-trainer/).
 
 ## Comprobación en el sitio publicado
 
@@ -36,17 +35,28 @@ Su publicación y disponibilidad deben comprobarse después del despliegue.
 La instalación real, pruebas Android/iOS y reproducción de voz siguen pendientes;
 el usuario ha aplazado la instalación expresamente.
 
-## Estado de preparación
+## Publicación y evidencia
 
-- Versión del paquete: `0.0.0` (aún sin versión pública registrada).
-- Base remota comprobada: commit `fcbbae4`.
+- Versión del paquete publicada: `0.0.0`.
+- Primera publicación: commit `bfa07e2`, el 27 de noviembre de 2026.
+- [Ejecución de Actions](https://github.com/diegonais/english-verb-trainer/actions/runs/46069780641):
+  validación, compilación, verificación de recursos y publicación correctas.
+  La primera publicación se adelantó a la habilitación de Pages y falló;
+  se habilitó GitHub Actions como origen y el segundo intento terminó correctamente.
 - Ruta de Vite y PWA: `/english-verb-trainer/`.
 - Configuración y verificador de compilación preparados localmente.
 - Instalación limpia con `npm ci` y controles de formato, lint, 29 pruebas,
   compilación y verificación de recursos completados correctamente.
 - El verificador rechaza un manifiesto cuyo ámbito sale de la ruta del proyecto;
   la compilación original se restauró y volvió a pasar la comprobación.
-- Publicación, ejecución de Actions y comprobaciones en URL final pendientes.
+- Sitio y 23 recursos únicos de precaché responden con HTTP 200. Manifiesto,
+  inicio, ámbito y rutas comprobados bajo la ruta del proyecto.
+- Sesión pública de 10 ejercicios completada, con 1 acierto y 9 errores;
+  progreso conservado tras recargar. Vista móvil de 390×844 revisada y consola sin errores.
+- Chrome de Windows, perfil de red Offline: recarga servida por el service worker
+  (HTML, JS, CSS, fuentes e iconos) y ejercicio corregido correctamente sin conexión.
+  Se restauró el perfil No throttling al finalizar.
+- Instalación real, Android/iOS y reproducción audible siguen pendientes.
 - Auditoría previa: cuatro hallazgos moderados en dependencias de compilación de
   Workbox; cero al excluir dependencias de desarrollo. Detalles en [PWA.md](PWA.md).
 

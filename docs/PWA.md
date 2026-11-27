@@ -47,8 +47,10 @@ y su [gestión de recursos estáticos](https://vite-pwa-org.netlify.app/guide/st
   versión nueva visible, oculto durante la práctica; actualización explícita
   realizada y progreso conservado. El favicon original se restaura al finalizar.
 - Chrome de Windows reconoce la aplicación y muestra «Instalar English Verb Trainer».
+- Sitio publicado: recarga con perfil Offline de Chrome, recursos servidos por
+  el service worker y ejercicio corregido correctamente sin conexión.
 - Pendientes: completar instalación y reapertura en ventana independiente;
-  prueba en modo avión en Android/iOS; comprobación posterior en la URL publicada.
+  prueba en modo avión en Android/iOS.
 
 ## Dependencias de compilación
 

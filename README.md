@@ -3,6 +3,8 @@
 Aplicación para practicar verbos regulares e irregulares en inglés, con interfaz en español.
 Incluye práctica, examen, repaso de errores, revisiones, clasificación fonética y progreso local.
 
+[Abrir la aplicación](https://diegonais.github.io/english-verb-trainer/).
+
 ## Desarrollo
 
 Requiere Node 24 y npm. La versión de Node está definida en `.nvmrc`.
