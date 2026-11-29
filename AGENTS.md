@@ -42,7 +42,7 @@ No añadas dependencias fuera de esta tabla sin preguntar. En particular, **no**
 
 ## 4. Forma de trabajo por fases
 
-Las fases están en Notion › `desarrollo`: 1 Inicialización · 2 Interfaz y práctica principal · 3 Progreso y modos adicionales · 4 PWA · 5 Pruebas y despliegue.
+Las fases están en Notion › `desarrollo`: 1 Inicialización · 2 Interfaz y práctica principal · 3 Progreso y modos adicionales · 4 PWA · 5 Pruebas y despliegue. La sección 6 define la mejora posterior «Listado de verbos», solicitada por el usuario.
 
 - Trabaja **solo** en la fase que el usuario indique. No adelantes trabajo de fases posteriores (p. ej. no configures el service worker durante la fase 2).
 - Cada fase tiene un criterio de cierre en Notion. No la des por terminada sin cumplirlo.

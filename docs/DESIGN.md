@@ -118,6 +118,8 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Selector fonético**: variante del campo de respuesta mediante `select` nativo, con opciones `/t/`, `/d/` y `/Id/`, etiqueta y foco visibles.
 - **Acción de pronunciación**: botón terciario «Escuchar», disponible tras responder; mensaje textual cuando no haya una voz inglesa disponible.
 - **Aviso PWA**: bloque en flujo normal con borde `rule`, texto `ink-soft` y acciones secundarias de al menos 44 px. En Inicio informa de la disponibilidad offline o de una nueva versión; actualizar requiere una acción explícita y no interrumpe ejercicios. Sin modal ni superposición.
+- **Buscador de consulta**: input de búsqueda con etiqueta visible, borde `rule-strong`, texto `pen-blue` y acción terciaria «Limpiar búsqueda». Usa el segmentado para Todos / Regulares / Irregulares y un contador anunciado como estado.
+- **Listado de consulta**: tabla en escritorio y filas apiladas con etiquetas en móvil, separadas por `rule`, sin tarjetas ni hojas anidadas. Formas en Fraunces y contenido literal en `ink`; tipo y fonética en mono. Mensaje textual cuando no hay coincidencias.
 
 ## 5. Layout
 

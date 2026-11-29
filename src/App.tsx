@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Home } from './features/home/Home'
+import { Catalog } from './features/catalog/Catalog'
 import { Practice } from './features/practice/Practice'
 import { Results } from './features/results/Results'
 import { Progress } from './features/progress/Progress'
@@ -22,7 +23,9 @@ import {
 import { verbs } from './lib/verbs'
 
 export function App() {
-  const [screen, setScreen] = useState<'home' | 'practice' | 'results' | 'progress'>('home')
+  const [screen, setScreen] = useState<'home' | 'practice' | 'results' | 'progress' | 'catalog'>(
+    'home',
+  )
   const [settings, setSettings] = useState(() =>
     readStored(storageKeys.preferences, defaultSettings, isSettings),
   )
@@ -35,7 +38,7 @@ export function App() {
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
     window.scrollTo(0, 0)
-    if (screen === 'home') main.current?.focus()
+    if (screen !== 'practice') main.current?.focus()
   }, [screen])
   function start(selected: PracticeSettings) {
     const pool = practicePool(verbs, selected, progress, Date.now())
@@ -48,7 +51,7 @@ export function App() {
     <main
       ref={main}
       tabIndex={-1}
-      className="mx-auto min-h-dvh max-w-xl px-5 pt-6 pb-32 md:px-8 md:pt-10 md:pb-12"
+      className={`mx-auto min-h-dvh px-5 pt-6 pb-32 md:px-8 md:pt-10 md:pb-12 ${screen === 'catalog' ? 'max-w-6xl' : 'max-w-xl'}`}
     >
       <header className="mb-8 border-b border-rule pb-4">
         <p className="font-display text-xl italic">
@@ -72,9 +75,11 @@ export function App() {
           }}
           progress={progress}
           onProgress={() => setScreen('progress')}
+          onCatalog={() => setScreen('catalog')}
         />
       )}
       {screen === 'progress' && <Progress progress={progress} onBack={() => setScreen('home')} />}
+      {screen === 'catalog' && <Catalog onBack={() => setScreen('home')} />}
       {screen === 'practice' && (
         <Practice
           exercises={exercises}

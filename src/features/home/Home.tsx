@@ -16,12 +16,14 @@ export function Home({
   onSettingsChange,
   progress,
   onProgress,
+  onCatalog,
 }: {
   onStart: (settings: PracticeSettings) => void
   settings: PracticeSettings
   onSettingsChange: (settings: PracticeSettings) => void
   progress: Progress
   onProgress: () => void
+  onCatalog: () => void
 }) {
   const { filter, count, activity, mode = 'practice' } = settings
   const [now, setNow] = useState(Date.now)
@@ -53,6 +55,14 @@ export function Home({
       <button type="button" onClick={onProgress} className="mt-3 min-h-11 text-pen-blue underline">
         Ver mi progreso
       </button>
+      <div className="mt-3 border-y border-rule py-2">
+        <button type="button" onClick={onCatalog} className="min-h-11 text-pen-blue underline">
+          Listado de verbos
+        </button>
+        <p className="pb-2 text-sm text-ink-soft">
+          Consulta las conjugaciones y traducciones sin iniciar una sesión.
+        </p>
+      </div>
       <fieldset className="mt-4">
         <legend className="meta mb-2">Modo de sesión</legend>
         <div className="grid grid-cols-2 gap-1 rounded-md bg-paper-sunken p-1">
