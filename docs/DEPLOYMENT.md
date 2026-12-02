@@ -32,12 +32,12 @@ URL publicada: [English Verb Trainer](https://diegonais.github.io/english-verb-t
 - Revisar inicio, ejercicios y resultados en móvil y escritorio.
 - Registrar la URL final, SHA publicado, versión del paquete, ejecución de Actions y resultados.
 
-La instalación real, pruebas Android/iOS y reproducción de voz siguen pendientes;
-el usuario ha aplazado la instalación expresamente.
+La instalación real, el uso sin conexión y la voz audible se comprobaron en Android
+el 1 de diciembre de 2026. iOS queda sin probar por falta de dispositivo.
 
 ## Publicación y evidencia
 
-- Versión del paquete publicada: `0.0.0`.
+- Versión del paquete publicada: `1.0.0` (primera publicación: `0.0.0`).
 - Primera publicación: commit `bfa07e2`, el 27 de noviembre de 2026.
 - [Ejecución de Actions](https://github.com/diegonais/english-verb-trainer/actions/runs/46069780641):
   validación, compilación, verificación de recursos y publicación correctas.
@@ -56,9 +56,19 @@ el usuario ha aplazado la instalación expresamente.
 - Chrome de Windows, perfil de red Offline: recarga servida por el service worker
   (HTML, JS, CSS, fuentes e iconos) y ejercicio corregido correctamente sin conexión.
   Se restauró el perfil No throttling al finalizar.
-- Instalación real, Android/iOS y reproducción audible siguen pendientes.
+- Instalación real, uso sin conexión y voz audible comprobados después en Android
+  (ver «Versión 1.0.0»). iOS sin probar.
 - Auditoría previa: cuatro hallazgos moderados en dependencias de compilación de
   Workbox; cero al excluir dependencias de desarrollo. Detalles en [PWA.md](PWA.md).
+
+## Versión 1.0.0
+
+- Fecha: 1 de diciembre de 2026. Primera versión completa: práctica, examen, repaso,
+  progreso, listado con pronunciación, PWA instalable y diseño para móvil, tablet y escritorio.
+- Android (Samsung Galaxy A55, Chrome 158): instalación como aplicación, apertura
+  independiente, recarga sin conexión desde el service worker y voz inglesa audible.
+- Pendiente no bloqueante: comprobar el aviso de actualización en el móvil con la
+  siguiente publicación y probar en iOS cuando haya un dispositivo.
 
 Referencias: [workflows de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 y [origen de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
