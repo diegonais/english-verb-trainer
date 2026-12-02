@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { searchVerbs, type CatalogFilter } from '../../lib/catalog'
 import { verbs } from '../../lib/verbs'
+import { speakableBaseForm } from '../../lib/voice'
+import { useSpeech } from '../../components/ui/useSpeech'
 
 const filters = [
   { value: 'all', label: 'Todos', count: 223 },
@@ -12,6 +14,7 @@ export function Catalog({ onBack }: { onBack: () => void }) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<CatalogFilter>('all')
   const matches = searchVerbs(verbs, query, filter)
+  const speech = useSpeech()
 
   return (
     <section aria-labelledby="catalog-title">
@@ -66,6 +69,16 @@ export function Catalog({ onBack }: { onBack: () => void }) {
       <p role="status" className="meta mt-5 mb-3">
         {matches.length} de {verbs.length} registros
       </p>
+      {!speech.available && (
+        <p className="mb-3 text-sm text-ink-soft">
+          No hay una voz inglesa disponible en este navegador; la pronunciación no se muestra.
+        </p>
+      )}
+      {speech.error && (
+        <p role="status" className="mb-3 text-sm text-pen-red">
+          {speech.error}
+        </p>
+      )}
       {matches.length ? (
         <table className="catalog-table w-full border-collapse text-left">
           <caption className="sr-only">
@@ -79,6 +92,7 @@ export function Catalog({ onBack }: { onBack: () => void }) {
                 'Participio pasado',
                 'Español',
                 'Tipo / sonido -ed',
+                ...(speech.available ? ['Pronunciación'] : []),
               ].map((label) => (
                 <th key={label} scope="col" className="px-3 py-3 font-normal">
                   {label}
@@ -110,6 +124,24 @@ export function Catalog({ onBack }: { onBack: () => void }) {
                     {verb.edSound && <span className="mt-1 block">{verb.edSound}</span>}
                   </span>
                 </td>
+                {speech.available && (
+                  <td className="px-3 py-2 align-top">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speech.speak([
+                          speakableBaseForm(verb.baseForm),
+                          verb.simplePast.join(', '),
+                          verb.pastParticiple.join(', '),
+                        ])
+                      }
+                      aria-label={`Escuchar ${verb.baseForm}, ${verb.simplePast.join(' / ')}, ${verb.pastParticiple.join(' / ')}`}
+                      className="min-h-11 text-sm underline"
+                    >
+                      Escuchar
+                    </button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
