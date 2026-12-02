@@ -101,7 +101,7 @@
   }
 
   .action-footer > * {
-    @apply mx-auto max-w-xl;
+    @apply mx-auto max-w-xl md:max-w-none;
   }
 
   .notebook {

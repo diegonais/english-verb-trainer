@@ -111,6 +111,9 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Botón primario**: `bg-ink text-paper`, `rounded-sm`, altura ≥ 48 px, texto sans semibold. Acompaña un atajo en mono (`Enter`) en escritorio. Uno por pantalla.
 - **Botón secundario**: borde `ink` 1 px, fondo transparente. Botón terciario: texto subrayado.
 - **Lista de modos**: filas tipo ficha de índice (número mono `01`, título en serif, descripción sans, contador mono a la derecha), separadas por `rule`. La seleccionada lleva resaltador detrás del título y un marcador lateral `ink`. Nunca tarjetas con iconos.
+  - **Opción no disponible**: texto atenuado (`opacity-50`), cursor no permitido y la descripción se sustituye por el motivo escrito (p. ej. «No disponible con Sonido -ed: solo regulares»). El estado nunca se comunica solo con la opacidad.
+- **Acceso directo**: botón secundario de bloque para ir a otra pantalla desde Inicio (Mi progreso, Listado de verbos). Borde `ink` 1 px, `rounded-sm`, fondo transparente que pasa a `paper-sunken` al pasar el puntero, altura ≥ 64 px. Título en Fraunces `text-xl`, un dato real en mono debajo (p. ej. «223 verbos», «3 sesiones · 80 %») y una flecha `→` tipográfica a la derecha. Sin iconos ni hojas.
+- **Panel de sesión**: columna lateral de escritorio, sin hoja ni borde envolvente, con secciones separadas por `rule`: cifras en Fraunces con etiquetas mono, ayuda breve y atajos de teclado en mono. En móvil y tablet su contenido esencial (contador y tally) se mantiene encima de la hoja.
 - **Segmentado** (10 / 20 / 50, Formas / Traducción): contenedor `paper-sunken`, opción activa `bg-ink text-paper`.
 - **Marcas de progreso (tally)**: una raya vertical por ejercicio de la sesión. Pendiente `rule-strong`, actual `marker`, acierto `pen-green`, error `pen-red`. Sustituye a la barra de progreso.
 - **Chip de metadato**: mono, `paper-sunken`, para `IRREGULAR`, `REGULAR`, `/t/`, `PÁG. 3`.
@@ -123,10 +126,18 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 
 ## 5. Layout
 
-- **Mobile-first.** Diseñar a 360–390 px y escalar. Contenedor principal `max-w-xl` centrado; en escritorio la hoja de ejercicio puede ir hasta `max-w-2xl`.
-- Márgenes laterales `px-5` en móvil, `px-8` desde `md`.
+- **Mobile-first.** Diseñar a 360–390 px y escalar. Márgenes laterales `px-5` en móvil, `px-8` desde `md`.
+- Tres comportamientos según el ancho:
+
+  | Dispositivo | Ancho              | Contenedor  | Composición                                                                                       |
+  | ----------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------- |
+  | Móvil       | < 768 px           | `max-w-xl`  | Una columna. Acción primaria fija abajo.                                                          |
+  | Tablet      | `md` (768–1023 px) | `max-w-3xl` | Una columna más ancha; controles cortos por pares en dos columnas. Acción primaria en el flujo.   |
+  | Escritorio  | `lg` (≥ 1024 px)   | `max-w-6xl` | Dos columnas por pantalla: contenido principal + columna secundaria fija al desplazar (`sticky`). |
+
+- Columnas de escritorio por pantalla: **Inicio** (título, accesos directos y resumen del cuaderno | configuración de la sesión); **Ejercicio** (hoja | panel de sesión); **Resultados** (puntuación y acciones | respuestas); **Progreso** (cifras y niveles | verbos practicados); **Listado** (buscador y filtros en una fila, tabla a todo el ancho).
 - Acción primaria al alcance del pulgar: en móvil, fija en la parte inferior con `pb-[env(safe-area-inset-bottom)]`.
-- Una tarea por pantalla: Inicio (elegir modo) → Ejercicio → Resultados; acceso a una pantalla de progreso desde Inicio. Sin barras laterales ni dashboards en v1.
+- Una tarea por pantalla: Inicio (elegir modo) → Ejercicio → Resultados; progreso y listado se abren desde Inicio. La columna secundaria acompaña la tarea; no es un menú lateral ni un dashboard con gráficos.
 
 Los modos Práctica, Examen, Errores y Revisiones usan el segmentado existente. En examen, no se revelan soluciones, marcas de acierto/error ni pronunciación hasta terminar.
 

@@ -24,43 +24,45 @@ export function Catalog({ onBack }: { onBack: () => void }) {
       <p className="mt-3 text-ink-soft">
         Consulta las formas y traducciones del material de clase antes de practicar.
       </p>
-      <div className="mt-6">
-        <label htmlFor="verb-search" className="meta block">
-          Buscar verbo, conjugación o traducción
-        </label>
-        <input
-          id="verb-search"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          className="mt-2 min-h-12 w-full rounded-sm border border-rule-strong bg-sheet px-3 text-base text-pen-blue"
-          placeholder="Buscar verbo, conjugación o traducción…"
-        />
-        <button
-          type="button"
-          onClick={() => setQuery('')}
-          disabled={!query}
-          className="min-h-11 text-pen-blue underline disabled:text-ink-soft disabled:no-underline"
-        >
-          Limpiar búsqueda
-        </button>
-      </div>
-      <fieldset className="mt-3">
-        <legend className="meta mb-2">Tipo de verbos</legend>
-        <div className="flex gap-1 rounded-md bg-paper-sunken p-1">
-          {filters.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={filter === option.value}
-              onClick={() => setFilter(option.value)}
-              className={`min-h-11 flex-1 rounded-sm px-1 text-sm ${filter === option.value ? 'bg-ink text-paper' : 'text-ink-soft'}`}
-            >
-              {option.label} ({option.count})
-            </button>
-          ))}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8">
+        <div className="mt-6">
+          <label htmlFor="verb-search" className="meta block">
+            Buscar verbo, conjugación o traducción
+          </label>
+          <input
+            id="verb-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="mt-2 min-h-12 w-full rounded-sm border border-rule-strong bg-sheet px-3 text-base text-pen-blue"
+            placeholder="Buscar verbo, conjugación o traducción…"
+          />
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            disabled={!query}
+            className="min-h-11 text-pen-blue underline disabled:text-ink-soft disabled:no-underline"
+          >
+            Limpiar búsqueda
+          </button>
         </div>
-      </fieldset>
+        <fieldset className="mt-3 lg:mt-6">
+          <legend className="meta mb-2">Tipo de verbos</legend>
+          <div className="flex gap-1 rounded-md bg-paper-sunken p-1 lg:w-md">
+            {filters.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={filter === option.value}
+                onClick={() => setFilter(option.value)}
+                className={`min-h-11 flex-1 rounded-sm px-1 text-sm ${filter === option.value ? 'bg-ink text-paper' : 'text-ink-soft'}`}
+              >
+                {option.label} ({option.count})
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
       <p role="status" className="meta mt-5 mb-3">
         {matches.length} de {verbs.length} registros
       </p>

@@ -18,74 +18,82 @@ export function Results({
     heading.current?.focus()
   }, [])
   const summary = summarizeResults(results)
-  return (
-    <>
-      <p className="meta">Sesión terminada</p>
-      <h1 ref={heading} tabIndex={-1} className="mt-4 font-display text-4xl md:text-5xl">
-        Tu práctica de hoy
-      </h1>
-      <p className="mt-8 font-display text-8xl">
-        {summary.correct}
-        <span className="text-4xl text-ink-soft">/{summary.total}</span>
-      </p>
-      <p className="mt-3 text-ink-soft">Verbos con todas las respuestas correctas.</p>
-      <dl className="mt-6 grid grid-cols-2 border-y border-rule py-4">
-        <div>
-          <dt className="meta">Aciertos</dt>
-          <dd className="font-display text-3xl text-pen-green">{summary.correct}</dd>
-        </div>
-        <div className="border-l border-rule pl-5">
-          <dt className="meta">Errores</dt>
-          <dd className="font-display text-3xl text-pen-red">{summary.incorrect}</dd>
-        </div>
-      </dl>
-      <h2 className="mt-8 font-display text-2xl">Respuestas de la sesión</h2>
-      {!summary.incorrect && (
-        <p className="mt-2 text-ink-soft">Has completado todos los verbos de esta sesión.</p>
+  const actions = (
+    <div className="action-footer">
+      {summary.incorrect ? (
+        <>
+          <Button onClick={onReview}>Repasar {summary.incorrect} errores</Button>
+          <button
+            type="button"
+            onClick={onRestart}
+            className="mt-2 min-h-11 w-full rounded-sm border border-ink"
+          >
+            Nueva sesión
+          </button>
+        </>
+      ) : (
+        <Button onClick={onRestart}>Nueva sesión</Button>
       )}
-      <ul className="mt-3">
-        {results.map(({ exercise, fields }) => (
-          <li key={exercise.verb.id} className="border-b border-rule py-4">
-            <p className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-2xl">{exercise.verb.baseForm}</span>
-              <span className="meta">Pág. {exercise.verb.sourcePage}</span>
-            </p>
-            {fields.map(({ field, answer, correct }) => (
-              <p key={field} className="mt-2 text-sm break-words">
-                {fieldLabels[field]}:{' '}
-                {correct ? (
-                  <span className="text-pen-green">✓ {answer}</span>
-                ) : (
-                  <s className="text-pen-red">{answer || 'Sin respuesta'}</s>
-                )}
-                <span
-                  className={`font-display text-xl ${correct ? 'text-pen-green' : 'text-pen-red'}`}
-                >
-                  {' '}
-                  → {solutions(exercise.verb, field).join(' / ')}
-                </span>
-              </p>
-            ))}
-            <Pronunciation verb={exercise.verb} />
-          </li>
-        ))}
-      </ul>
-      <div className="action-footer">
-        {summary.incorrect ? (
-          <>
-            <Button onClick={onReview}>Repasar {summary.incorrect} errores</Button>
-            <button
-              type="button"
-              onClick={onRestart}
-              className="mt-2 min-h-11 w-full rounded-sm border border-ink"
-            >
-              Nueva sesión
-            </button>
-          </>
-        ) : (
-          <Button onClick={onRestart}>Nueva sesión</Button>
-        )}
+    </div>
+  )
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="lg:sticky lg:top-10 lg:self-start">
+        <p className="meta">Sesión terminada</p>
+        <h1 ref={heading} tabIndex={-1} className="mt-4 font-display text-4xl md:text-5xl">
+          Tu práctica de hoy
+        </h1>
+        <p className="mt-8 font-display text-8xl">
+          {summary.correct}
+          <span className="text-4xl text-ink-soft">/{summary.total}</span>
+        </p>
+        <p className="mt-3 text-ink-soft">Verbos con todas las respuestas correctas.</p>
+        <dl className="mt-6 grid grid-cols-2 border-y border-rule py-4">
+          <div>
+            <dt className="meta">Aciertos</dt>
+            <dd className="font-display text-3xl text-pen-green">{summary.correct}</dd>
+          </div>
+          <div className="border-l border-rule pl-5">
+            <dt className="meta">Errores</dt>
+            <dd className="font-display text-3xl text-pen-red">{summary.incorrect}</dd>
+          </div>
+        </dl>
+        <div className="hidden lg:block">{actions}</div>
       </div>
-    </>
+      <div>
+        <h2 className="mt-8 font-display text-2xl lg:mt-0">Respuestas de la sesión</h2>
+        {!summary.incorrect && (
+          <p className="mt-2 text-ink-soft">Has completado todos los verbos de esta sesión.</p>
+        )}
+        <ul className="mt-3">
+          {results.map(({ exercise, fields }) => (
+            <li key={exercise.verb.id} className="border-b border-rule py-4">
+              <p className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-display text-2xl">{exercise.verb.baseForm}</span>
+                <span className="meta">Pág. {exercise.verb.sourcePage}</span>
+              </p>
+              {fields.map(({ field, answer, correct }) => (
+                <p key={field} className="mt-2 text-sm break-words">
+                  {fieldLabels[field]}:{' '}
+                  {correct ? (
+                    <span className="text-pen-green">✓ {answer}</span>
+                  ) : (
+                    <s className="text-pen-red">{answer || 'Sin respuesta'}</s>
+                  )}
+                  <span
+                    className={`font-display text-xl ${correct ? 'text-pen-green' : 'text-pen-red'}`}
+                  >
+                    {' '}
+                    → {solutions(exercise.verb, field).join(' / ')}
+                  </span>
+                </p>
+              ))}
+              <Pronunciation verb={exercise.verb} />
+            </li>
+          ))}
+        </ul>
+        <div className="lg:hidden">{actions}</div>
+      </div>
+    </div>
   )
 }
