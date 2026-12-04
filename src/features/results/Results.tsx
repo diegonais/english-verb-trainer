@@ -37,7 +37,7 @@ export function Results({
     </div>
   )
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 2xl:gap-24">
       <div className="lg:sticky lg:top-10 lg:self-start">
         <p className="meta">Sesión terminada</p>
         <h1 ref={heading} tabIndex={-1} className="mt-4 font-display text-4xl md:text-5xl">

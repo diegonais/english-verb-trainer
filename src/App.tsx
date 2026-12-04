@@ -51,7 +51,7 @@ export function App() {
     <main
       ref={main}
       tabIndex={-1}
-      className="mx-auto min-h-dvh max-w-xl px-5 pt-6 pb-32 md:max-w-3xl md:px-8 md:pt-10 md:pb-12 lg:max-w-6xl"
+      className="mx-auto min-h-dvh max-w-xl px-5 pt-6 pb-32 md:max-w-3xl md:px-8 md:pt-10 md:pb-12 lg:max-w-6xl xl:max-w-7xl xl:px-12 2xl:max-w-[90rem]"
     >
       <header className="mb-8 border-b border-rule pb-4">
         <p className="font-display text-xl italic">

@@ -49,7 +49,7 @@ export function Practice({
     </div>
   )
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14 2xl:grid-cols-[minmax(0,1fr)_20rem] 2xl:gap-20">
       <div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <button type="button" onClick={onExit} className="min-h-11 px-2 text-sm underline">

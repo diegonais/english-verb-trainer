@@ -129,11 +129,12 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Mobile-first.** Diseñar a 360–390 px y escalar. Márgenes laterales `px-5` en móvil, `px-8` desde `md`.
 - Tres comportamientos según el ancho:
 
-  | Dispositivo | Ancho              | Contenedor  | Composición                                                                                       |
-  | ----------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------- |
-  | Móvil       | < 768 px           | `max-w-xl`  | Una columna. Acción primaria fija abajo.                                                          |
-  | Tablet      | `md` (768–1023 px) | `max-w-3xl` | Una columna más ancha; controles cortos por pares en dos columnas. Acción primaria en el flujo.   |
-  | Escritorio  | `lg` (≥ 1024 px)   | `max-w-6xl` | Dos columnas por pantalla: contenido principal + columna secundaria fija al desplazar (`sticky`). |
+  | Dispositivo       | Ancho                                | Contenedor                    | Composición                                                                                                 |
+  | ----------------- | ------------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+  | Móvil             | < 768 px                             | `max-w-xl`                    | Una columna. Acción primaria fija abajo.                                                                    |
+  | Tablet            | `md` (768–1023 px)                   | `max-w-3xl`                   | Una columna más ancha; controles cortos por pares en dos columnas. Acción primaria en el flujo.             |
+  | Escritorio        | `lg` (≥ 1024 px)                     | `max-w-6xl`                   | Dos columnas por pantalla: contenido principal + columna secundaria fija al desplazar (`sticky`).           |
+  | Escritorio amplio | `xl` (≥ 1280 px) / `2xl` (≥ 1536 px) | `max-w-7xl` / `max-w-[90rem]` | Misma composición en dos columnas, con márgenes `px-12` y más separación para aprovechar pantallas grandes. |
 
 - Columnas de escritorio por pantalla: **Inicio** (título, accesos directos y resumen del cuaderno | configuración de la sesión); **Ejercicio** (hoja | panel de sesión); **Resultados** (puntuación y acciones | respuestas); **Progreso** (cifras y niveles | verbos practicados); **Listado** (buscador y filtros en una fila, tabla a todo el ancho).
 - Acción primaria al alcance del pulgar: en móvil, fija en la parte inferior con `pb-[env(safe-area-inset-bottom)]`.

@@ -61,7 +61,7 @@ export function Home({
 
   return (
     <form
-      className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+      className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 2xl:gap-24"
       onSubmit={(event) => {
         event.preventDefault()
         onStart({ filter, count, activity, mode })
@@ -69,7 +69,7 @@ export function Home({
     >
       <div className="lg:sticky lg:top-10 lg:self-start">
         <p className="meta">223 verbos · 154 irregulares · 69 regulares</p>
-        <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
+        <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl 2xl:text-6xl">
           ¿Qué <em>practicamos</em> hoy?
         </h1>
         <nav aria-label="Consulta" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
