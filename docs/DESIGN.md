@@ -123,6 +123,7 @@ Inventario cerrado para v1. Si hace falta uno nuevo, se añade aquí primero.
 - **Aviso PWA**: bloque en flujo normal con borde `rule`, texto `ink-soft` y acciones secundarias de al menos 44 px. En Inicio informa de la disponibilidad offline o de una nueva versión; actualizar requiere una acción explícita y no interrumpe ejercicios. Sin modal ni superposición.
 - **Buscador de consulta**: input de búsqueda con etiqueta visible, borde `rule-strong`, texto `pen-blue` y acción terciaria «Limpiar búsqueda». Usa el segmentado para Todos / Regulares / Irregulares y un contador anunciado como estado.
 - **Listado de consulta**: tabla en escritorio y filas apiladas con etiquetas en móvil, separadas por `rule`, sin tarjetas ni hojas anidadas. Formas en Fraunces y contenido literal en `ink`; tipo y fonética en mono. Mensaje textual cuando no hay coincidencias.
+- **Pie de página**: línea final con borde superior `rule`, texto pequeño `ink-soft` y el enlace al autor en `pen-blue` subrayado, como el resto de enlaces. Visible en todas las pantallas salvo durante el ejercicio, para no distraer.
 
 ## 5. Layout
 
