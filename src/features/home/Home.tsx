@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Shortcut } from '../../components/ui/Shortcut'
+import { Panel } from '../../components/ui/Panel'
 import { verbs } from '../../lib/verbs'
 import type { PracticeSettings } from '../../lib/practice'
 import { practicePool, progressSummary, type Progress } from '../../lib/progress'
@@ -84,11 +85,8 @@ export function Home({
           />
           <Shortcut title="Listado de verbos" detail="223 verbos" onClick={onCatalog} />
         </nav>
-        <section aria-labelledby="notebook-title" className="mt-10 hidden lg:block">
-          <h2 id="notebook-title" className="meta">
-            Tu cuaderno
-          </h2>
-          <dl className="mt-2 divide-y divide-rule border-y border-rule">
+        <Panel title="Tu cuaderno" className="mt-10 hidden lg:block">
+          <dl className="grid grid-cols-3 divide-x divide-rule">
             {(
               [
                 ['Verbos aprendidos', summary.levels.Aprendido],
@@ -96,16 +94,16 @@ export function Home({
                 ['Revisiones pendientes', pendingReviews],
               ] as const
             ).map(([label, value]) => (
-              <div key={label} className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="text-ink-soft">{label}</dt>
-                <dd className="font-display text-2xl">{value}</dd>
+              <div key={label} className="flex flex-col-reverse gap-1 px-4 first:pl-0 last:pr-0">
+                <dt className="text-sm leading-snug text-ink-soft">{label}</dt>
+                <dd className="font-display text-4xl">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-sm text-ink-soft">
+          <p className="mt-5 border-t border-rule pt-3 text-sm text-ink-soft">
             El progreso se guarda solo en este dispositivo.
           </p>
-        </section>
+        </Panel>
       </div>
 
       <div className="mt-8 lg:mt-0">

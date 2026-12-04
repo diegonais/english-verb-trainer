@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { SecondaryButton } from '../../components/ui/Button'
 
 export function PwaStatus({ visible }: { visible: boolean }) {
   const registration = useRef<ServiceWorkerRegistration | undefined>(undefined)
@@ -36,7 +37,10 @@ export function PwaStatus({ visible }: { visible: boolean }) {
 
   if (!visible || (!failed && !offlineReady && !needRefresh)) return null
   return (
-    <aside aria-label="Estado de la aplicación" className="mb-5 rounded-sm border border-rule p-4">
+    <aside
+      aria-label="Estado de la aplicación"
+      className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-md border border-rule bg-sheet px-5 py-4"
+    >
       <p role="status" className="text-sm text-ink-soft">
         {needRefresh
           ? 'Hay una versión nueva. Actualiza antes de empezar otra sesión.'
@@ -44,21 +48,20 @@ export function PwaStatus({ visible }: { visible: boolean }) {
             ? 'No se pudo preparar el uso sin conexión. Vuelve a abrir la aplicación con internet para intentarlo de nuevo.'
             : 'La aplicación está lista para practicar sin conexión.'}
       </p>
-      <div className="mt-2 flex flex-wrap gap-x-4">
+      <div className="flex flex-wrap gap-2">
         {needRefresh && (
-          <button
-            type="button"
-            className="min-h-11 underline"
+          <SecondaryButton
+            icon="refresh"
+            className="border-ink"
             onClick={() => {
               void updateServiceWorker(true).catch(() => setFailed(true))
             }}
           >
             Actualizar ahora
-          </button>
+          </SecondaryButton>
         )}
-        <button
-          type="button"
-          className="min-h-11 underline"
+        <SecondaryButton
+          icon={needRefresh ? undefined : 'check'}
           onClick={() => {
             setNeedRefresh(false)
             setOfflineReady(false)
@@ -66,7 +69,7 @@ export function PwaStatus({ visible }: { visible: boolean }) {
           }}
         >
           {needRefresh ? 'Más tarde' : 'Entendido'}
-        </button>
+        </SecondaryButton>
       </div>
     </aside>
   )

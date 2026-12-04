@@ -1,8 +1,8 @@
 export function SiteFooter() {
   return (
     <footer className="mt-auto pt-12 text-sm text-ink-soft">
-      <p className="border-t border-rule pt-2">
-        Hecho por{' '}
+      <p className="flex items-center justify-center gap-1 border-t border-rule pt-2 text-center">
+        Hecho por
         <a
           href="https://diegonais.vercel.app"
           target="_blank"
@@ -10,7 +10,7 @@ export function SiteFooter() {
           className="inline-flex min-h-11 items-center text-pen-blue underline"
         >
           diegonais
-        </a>{' '}
+        </a>
         · 2026
       </p>
     </footer>

@@ -50,6 +50,19 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Large screens: scale the whole interface (every size is in rem). */
+  @media (width >= 80rem) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+
+  @media (width >= 96rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-pen-blue);
     outline-offset: 2px;
@@ -93,7 +106,7 @@
   }
 
   .meta {
-    @apply font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase;
+    @apply font-mono text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase;
   }
 
   .action-footer {

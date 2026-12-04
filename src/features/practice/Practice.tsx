@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '../../components/ui/Button'
+import { Button, SecondaryButton } from '../../components/ui/Button'
+import { Panel } from '../../components/ui/Panel'
 import { Sheet } from '../../components/ui/Sheet'
 import { AnswerField } from '../../components/ui/AnswerField'
 import { Pronunciation } from '../../components/ui/Pronunciation'
@@ -52,9 +53,9 @@ export function Practice({
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14 2xl:grid-cols-[minmax(0,1fr)_20rem] 2xl:gap-20">
       <div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={onExit} className="min-h-11 px-2 text-sm underline">
+          <SecondaryButton icon="arrow-left" onClick={onExit}>
             Salir de la sesión
-          </button>
+          </SecondaryButton>
           <p className="meta lg:hidden">
             Ejercicio {results.length + 1} / {exercises.length}
           </p>
@@ -112,7 +113,7 @@ export function Practice({
                     ? 'Escribe la forma base en inglés.'
                     : 'Completa las formas que faltan.'}
             </p>
-            <div key={verb.id}>
+            <div key={verb.id} className="xl:grid xl:grid-cols-2 xl:gap-x-10">
               {(
                 ['baseForm', 'simplePast', 'pastParticiple', 'translations', 'edSound'] as const
               ).map((field) => {
@@ -151,7 +152,11 @@ export function Practice({
             </div>
           </Sheet>
           {checked && !exam && <Pronunciation verb={verb} />}
-          <p role="status" aria-live="polite" className="mt-4 min-h-6 text-sm">
+          <p
+            role="status"
+            aria-live="polite"
+            className={`mt-4 flex min-h-12 items-center gap-2 rounded-sm px-4 py-2 text-sm ${checked && !exam ? (checked.correct ? 'bg-pen-green-wash text-pen-green' : 'bg-pen-red-wash text-pen-red') : 'bg-paper-sunken text-ink-soft'}`}
+          >
             {exam
               ? 'Las respuestas se corregirán al terminar el examen.'
               : checked
@@ -178,48 +183,59 @@ export function Practice({
       </div>
       <aside
         aria-label="Sesión"
-        className="hidden lg:sticky lg:top-10 lg:block lg:self-start lg:pt-16"
+        className="hidden lg:sticky lg:top-10 lg:flex lg:flex-col lg:gap-4 lg:self-start lg:pt-16"
       >
-        <p className="meta">Ejercicio</p>
-        <p className="mt-1 font-display text-4xl">
-          {results.length + 1}
-          <span className="text-2xl text-ink-soft"> / {exercises.length}</span>
-        </p>
-        <div className="mt-4">{tally}</div>
-        <dl className="mt-6 divide-y divide-rule border-y border-rule">
-          {exam ? (
-            <div className="py-3">
-              <dt className="meta">Examen</dt>
-              <dd className="mt-1 text-sm text-ink-soft">
-                {results.length} respuestas guardadas. La corrección llega al terminar.
-              </dd>
-            </div>
-          ) : (
-            <>
-              <div className="flex items-baseline justify-between py-3">
-                <dt className="meta">Aciertos</dt>
-                <dd className="font-display text-2xl text-pen-green">{correctSoFar}</dd>
-              </div>
-              <div className="flex items-baseline justify-between py-3">
-                <dt className="meta">Errores</dt>
-                <dd className="font-display text-2xl text-pen-red">
-                  {results.length - correctSoFar}
+        <Panel>
+          <p className="meta">Ejercicio</p>
+          <p className="mt-1 font-display text-4xl">
+            {results.length + 1}
+            <span className="text-2xl text-ink-soft"> / {exercises.length}</span>
+          </p>
+          <div className="mt-4">{tally}</div>
+          <dl className="mt-6 divide-y divide-rule border-t border-rule">
+            {exam ? (
+              <div className="py-3">
+                <dt className="meta">Examen</dt>
+                <dd className="mt-1 text-sm text-ink-soft">
+                  {results.length} respuestas guardadas. La corrección llega al terminar.
                 </dd>
               </div>
-            </>
-          )}
-        </dl>
-        <p className="meta mt-6">Teclado</p>
-        <dl className="mt-2 space-y-2 text-sm text-ink-soft">
-          <div className="flex gap-3">
-            <dt className="w-14 font-mono text-xs text-ink">Enter</dt>
-            <dd>{exam ? 'Guardar y seguir' : 'Comprobar y pasar al siguiente'}</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="w-14 font-mono text-xs text-ink">Tab</dt>
-            <dd>Ir al siguiente campo</dd>
-          </div>
-        </dl>
+            ) : (
+              <>
+                <div className="flex items-baseline justify-between py-3">
+                  <dt className="meta">Aciertos</dt>
+                  <dd className="font-display text-2xl text-pen-green">{correctSoFar}</dd>
+                </div>
+                <div className="flex items-baseline justify-between py-3">
+                  <dt className="meta">Errores</dt>
+                  <dd className="font-display text-2xl text-pen-red">
+                    {results.length - correctSoFar}
+                  </dd>
+                </div>
+              </>
+            )}
+          </dl>
+        </Panel>
+        <Panel title="Teclado">
+          <dl className="space-y-3 text-sm text-ink-soft">
+            <div className="flex gap-3">
+              <dt className="w-16 shrink-0">
+                <kbd className="rounded-sm border border-rule-strong bg-paper px-1.5 py-0.5 font-mono text-xs text-ink">
+                  Enter
+                </kbd>
+              </dt>
+              <dd>{exam ? 'Guardar y seguir' : 'Comprobar y pasar al siguiente'}</dd>
+            </div>
+            <div className="flex gap-3">
+              <dt className="w-16 shrink-0">
+                <kbd className="rounded-sm border border-rule-strong bg-paper px-1.5 py-0.5 font-mono text-xs text-ink">
+                  Tab
+                </kbd>
+              </dt>
+              <dd>Ir al siguiente campo</dd>
+            </div>
+          </dl>
+        </Panel>
       </aside>
     </div>
   )
