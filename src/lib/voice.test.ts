@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { rankVoices, speakableBaseForm, type VoiceInfo } from './voice'
+import {
+  formPause,
+  pronunciationPlan,
+  rankVoices,
+  speakableBaseForm,
+  wordPause,
+  type VoiceInfo,
+} from './voice'
 
 const voice = (name: string, lang: string, localService = true): VoiceInfo => ({
   name,
@@ -50,5 +57,45 @@ describe('speakableBaseForm', () => {
   it('reads composite base forms word by word without changing the dataset', () => {
     expect(speakableBaseForm('Be/ am, are, is')).toBe('Be am are is')
     expect(speakableBaseForm('Do (Does)')).toBe('Do Does')
+  })
+})
+
+describe('pronunciationPlan', () => {
+  it('speaks each word separately with a longer pause between forms', () => {
+    const { words } = pronunciationPlan(['Burn', 'Burnt / Burned', 'Burnt / Burned'])
+    expect(words).toEqual([
+      { text: 'Burn', pause: formPause },
+      { text: 'Burnt', pause: wordPause },
+      { text: 'Burned', pause: formPause },
+      { text: 'Burnt', pause: wordPause },
+      { text: 'Burned', pause: 0 },
+    ])
+  })
+
+  it('keeps the literal separators for display and maps words to their index', () => {
+    const { fields, words } = pronunciationPlan(['Be/ am, are, is', 'Was / Were'])
+    expect(fields[0]).toEqual([
+      { text: 'Be', word: 0 },
+      { text: '/ ' },
+      { text: 'am', word: 1 },
+      { text: ', ' },
+      { text: 'are', word: 2 },
+      { text: ', ' },
+      { text: 'is', word: 3 },
+    ])
+    expect(fields[1].map((segment) => segment.text).join('')).toBe('Was / Were')
+    expect(words.map((word) => word.text)).toEqual(['Be', 'am', 'are', 'is', 'Was', 'Were'])
+  })
+
+  it('handles parentheses and texts without words', () => {
+    const { fields, words } = pronunciationPlan(['Do (Does)', ''])
+    expect(fields[0]).toEqual([
+      { text: 'Do', word: 0 },
+      { text: ' (' },
+      { text: 'Does', word: 1 },
+      { text: ')' },
+    ])
+    expect(fields[1]).toEqual([])
+    expect(words.at(-1)?.pause).toBe(0)
   })
 })

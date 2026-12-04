@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { searchVerbs, type CatalogFilter } from '../../lib/catalog'
 import { verbs } from '../../lib/verbs'
-import { speakableBaseForm } from '../../lib/voice'
+import { pronunciationPlan, type SpokenSegment } from '../../lib/voice'
 import { useSpeech } from '../../components/ui/useSpeech'
 
 const filters = [
@@ -15,6 +15,22 @@ export function Catalog({ onBack }: { onBack: () => void }) {
   const [filter, setFilter] = useState<CatalogFilter>('all')
   const matches = searchVerbs(verbs, query, filter)
   const speech = useSpeech()
+  // Row being read aloud and the index of the word currently spoken.
+  const [playing, setPlaying] = useState<{ id: number; word: number | null } | null>(null)
+
+  function listen(id: number, words: Parameters<typeof speech.speakWords>[0]) {
+    if (playing?.id === id) {
+      speech.stop()
+      setPlaying(null)
+      return
+    }
+    setPlaying({ id, word: null })
+    speech.speakWords(words, (word) =>
+      setPlaying((current) =>
+        word === null ? (current?.id === id ? null : current) : { id, word },
+      ),
+    )
+  }
 
   return (
     <section aria-labelledby="catalog-title">
@@ -101,49 +117,68 @@ export function Catalog({ onBack }: { onBack: () => void }) {
             </tr>
           </thead>
           <tbody>
-            {matches.map((verb) => (
-              <tr key={verb.id} className="border-t border-rule">
-                {[
-                  ['Infinitivo', verb.baseForm],
-                  ['Pasado simple', verb.simplePast.join(' / ')],
-                  ['Participio pasado', verb.pastParticiple.join(' / ')],
-                  ['Español', verb.translations.join(' / ')],
-                ].map(([label, value]) => (
-                  <td
-                    key={label}
-                    className="px-3 py-2 align-top font-display text-xl wrap-anywhere"
-                  >
-                    <span className="meta mb-1 block md:hidden">{label}</span>
-                    {value}
-                  </td>
-                ))}
-                <td className="px-3 py-2 align-top text-sm">
-                  <span className="meta mb-1 block md:hidden">Tipo / sonido -ed</span>
-                  <span className="font-mono">
-                    {verb.type === 'regular' ? 'Regular' : 'Irregular'}
-                    {verb.edSound && <span className="mt-1 block">{verb.edSound}</span>}
-                  </span>
-                </td>
-                {speech.available && (
-                  <td className="px-3 py-2 align-top">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        speech.speak([
-                          speakableBaseForm(verb.baseForm),
-                          verb.simplePast.join(', '),
-                          verb.pastParticiple.join(', '),
-                        ])
-                      }
-                      aria-label={`Escuchar ${verb.baseForm}, ${verb.simplePast.join(' / ')}, ${verb.pastParticiple.join(' / ')}`}
-                      className="min-h-11 text-sm underline"
+            {matches.map((verb) => {
+              const plan = pronunciationPlan([
+                verb.baseForm,
+                verb.simplePast.join(' / '),
+                verb.pastParticiple.join(' / '),
+              ])
+              const active = playing?.id === verb.id ? playing.word : null
+              return (
+                <tr key={verb.id} className="border-t border-rule">
+                  {(
+                    [
+                      ['Infinitivo', plan.fields[0]],
+                      ['Pasado simple', plan.fields[1]],
+                      ['Participio pasado', plan.fields[2]],
+                      ['Español', [{ text: verb.translations.join(' / ') }]],
+                    ] satisfies [string, SpokenSegment[]][]
+                  ).map(([label, segments]) => (
+                    <td
+                      key={label}
+                      className="px-3 py-2 align-top font-display text-xl wrap-anywhere"
                     >
-                      Escuchar
-                    </button>
+                      <span className="meta mb-1 block md:hidden">{label}</span>
+                      {segments.map((segment, index) =>
+                        segment.word !== undefined && segment.word === active ? (
+                          <mark
+                            key={index}
+                            className="bg-marker text-ink underline decoration-2 underline-offset-4"
+                          >
+                            {segment.text}
+                          </mark>
+                        ) : (
+                          segment.text
+                        ),
+                      )}
+                    </td>
+                  ))}
+                  <td className="px-3 py-2 align-top text-sm">
+                    <span className="meta mb-1 block md:hidden">Tipo / sonido -ed</span>
+                    <span className="font-mono">
+                      {verb.type === 'regular' ? 'Regular' : 'Irregular'}
+                      {verb.edSound && <span className="mt-1 block">{verb.edSound}</span>}
+                    </span>
                   </td>
-                )}
-              </tr>
-            ))}
+                  {speech.available && (
+                    <td className="px-3 py-2 align-top">
+                      <button
+                        type="button"
+                        onClick={() => listen(verb.id, plan.words)}
+                        aria-label={
+                          playing?.id === verb.id
+                            ? `Detener ${verb.baseForm}`
+                            : `Escuchar ${verb.baseForm}, ${verb.simplePast.join(' / ')}, ${verb.pastParticiple.join(' / ')}`
+                        }
+                        className="min-h-11 text-sm underline"
+                      >
+                        {playing?.id === verb.id ? 'Detener' : 'Escuchar'}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       ) : (
