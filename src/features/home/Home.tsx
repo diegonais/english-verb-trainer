@@ -10,6 +10,11 @@ const modes = [
   { value: 'irregular', title: 'Irregulares', description: 'Las formas que hay que memorizar.' },
   { value: 'regular', title: 'Regulares', description: 'Practica las formas con terminación -ed.' },
   { value: 'mixed', title: 'Mixto', description: 'Todo el listado, en orden aleatorio.' },
+  {
+    value: 'custom',
+    title: 'Personalizado',
+    description: 'Elige tú los verbos del listado y practícalos todos.',
+  },
 ] as const
 
 const sessionModes = [
@@ -29,6 +34,7 @@ export function Home({
   progress,
   onProgress,
   onCatalog,
+  onPick,
 }: {
   onStart: (settings: PracticeSettings) => void
   settings: PracticeSettings
@@ -36,8 +42,9 @@ export function Home({
   progress: Progress
   onProgress: () => void
   onCatalog: () => void
+  onPick: () => void
 }) {
-  const { filter, count, activity, mode = 'practice' } = settings
+  const { filter, count, activity, mode = 'practice', custom = [] } = settings
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
     const refresh = () => setNow(Date.now())
@@ -65,7 +72,7 @@ export function Home({
       className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 2xl:gap-24"
       onSubmit={(event) => {
         event.preventDefault()
-        onStart({ filter, count, activity, mode })
+        onStart({ filter, count, activity, mode, custom })
       }}
     >
       <div className="lg:sticky lg:top-10 lg:self-start">
@@ -145,7 +152,9 @@ export function Home({
                   onClick={() =>
                     update({
                       activity: value,
-                      ...(value === 'phonetics' ? { filter: 'regular' } : {}),
+                      ...(value === 'phonetics' && filter !== 'custom'
+                        ? { filter: 'regular' }
+                        : {}),
                     })
                   }
                   className={`flex-1 ${segment(activity === value)}`}
@@ -159,26 +168,38 @@ export function Home({
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend className="meta mb-2">Verbos por sesión</legend>
-            <div className="flex gap-1 rounded-md bg-paper-sunken p-1">
-              {[10, 20, 50].map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={count === value}
-                  onClick={() => update({ count: value })}
-                  className={`flex-1 ${segment(count === value)}`}
-                >
-                  {value}
-                </button>
-              ))}
+          {filter === 'custom' ? (
+            <div>
+              <p className="meta mb-2">Verbos por sesión</p>
+              <p className="text-sm text-ink-soft">
+                Todos tus verbos elegidos, en orden aleatorio.
+              </p>
             </div>
-          </fieldset>
+          ) : (
+            <fieldset>
+              <legend className="meta mb-2">Verbos por sesión</legend>
+              <div className="flex gap-1 rounded-md bg-paper-sunken p-1">
+                {[10, 20, 50].map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={count === value}
+                    onClick={() => update({ count: value })}
+                    className={`flex-1 ${segment(count === value)}`}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
         </div>
         {activity === 'phonetics' && (
           <p className="mt-3 text-sm text-ink-soft">
-            Solo regulares. La clasificación se conserva tal como aparece en el PDF.
+            {filter === 'custom'
+              ? 'Solo se practican los regulares de tu selección.'
+              : 'Solo regulares.'}{' '}
+            La clasificación se conserva tal como aparece en el PDF.
           </p>
         )}
 
@@ -186,7 +207,10 @@ export function Home({
           <legend className="meta mb-2">Tipo de verbos</legend>
           <div className="border-t border-ink">
             {modes.map((verbMode, index) => {
-              const unavailable = activity === 'phonetics' && verbMode.value !== 'regular'
+              const unavailable =
+                activity === 'phonetics' &&
+                verbMode.value !== 'regular' &&
+                verbMode.value !== 'custom'
               return (
                 <label
                   key={verbMode.value}
@@ -210,11 +234,11 @@ export function Home({
                     </span>
                   </span>
                   <span className={`meta ${unavailable ? 'opacity-50' : ''}`}>
-                    {
-                      verbs.filter(
-                        (verb) => verbMode.value === 'mixed' || verb.type === verbMode.value,
-                      ).length
-                    }
+                    {verbMode.value === 'custom'
+                      ? custom.length
+                      : verbs.filter(
+                          (verb) => verbMode.value === 'mixed' || verb.type === verbMode.value,
+                        ).length}
                   </span>
                   <span className="col-start-2 col-end-4 mt-1 text-sm text-ink-soft">
                     {unavailable
@@ -225,14 +249,36 @@ export function Home({
               )
             })}
           </div>
+          {filter === 'custom' && (
+            <div className="mt-3">
+              <Shortcut
+                title="Elegir verbos"
+                detail={
+                  custom.length
+                    ? `${custom.length} ${custom.length === 1 ? 'elegido' : 'elegidos'}`
+                    : 'Ninguno elegido aún'
+                }
+                onClick={onPick}
+              />
+            </div>
+          )}
         </fieldset>
 
         <p role="status" className="mt-4 text-sm text-ink-soft">
-          {available
-            ? `${Math.min(available, count)} verbos en esta sesión${available < count ? ' (todos los disponibles)' : ''}.`
-            : mode === 'review'
-              ? 'No hay errores pendientes con estos filtros.'
-              : 'No hay revisiones pendientes con estos filtros.'}
+          {filter === 'custom' && available
+            ? `${available} ${available === 1 ? 'verbo' : 'verbos'} en esta sesión.`
+            : available
+              ? `${Math.min(available, count)} verbos en esta sesión${available < count ? ' (todos los disponibles)' : ''}.`
+              : filter === 'custom' && !custom.length
+                ? 'Aún no has elegido verbos. Usa «Elegir verbos».'
+                : filter === 'custom' &&
+                    activity === 'phonetics' &&
+                    mode !== 'review' &&
+                    mode !== 'spaced'
+                  ? 'Tu selección no tiene verbos regulares para Sonido -ed.'
+                  : mode === 'review'
+                    ? 'No hay errores pendientes con estos filtros.'
+                    : 'No hay revisiones pendientes con estos filtros.'}
         </p>
         <p className="mt-2 text-sm text-ink-soft lg:hidden">
           El progreso se registra al completar la sesión y se guarda solo en este dispositivo.

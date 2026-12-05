@@ -20,3 +20,17 @@ export function searchVerbs(
       ),
   )
 }
+
+/** Adds or removes ids from a selection, keeping it unique and in dataset order. */
+export function updateSelection(
+  current: readonly number[],
+  ids: readonly number[],
+  include: boolean,
+): number[] {
+  const next = new Set(current)
+  for (const id of ids) {
+    if (include) next.add(id)
+    else next.delete(id)
+  }
+  return [...next].sort((a, b) => a - b)
+}

@@ -44,12 +44,16 @@ export function isSettings(value: unknown): value is PracticeSettings {
     typeof value.filter === 'string' &&
     typeof value.activity === 'string' &&
     typeof value.mode === 'string' &&
-    ['regular', 'irregular', 'mixed'].includes(String(value.filter)) &&
+    ['regular', 'irregular', 'mixed', 'custom'].includes(String(value.filter)) &&
     [10, 20, 50].includes(Number(value.count)) &&
     typeof value.count === 'number' &&
     ['forms', 'translation', 'phonetics'].includes(String(value.activity)) &&
     ['practice', 'exam', 'review', 'spaced'].includes(String(value.mode)) &&
-    (value.activity !== 'phonetics' || value.filter === 'regular')
+    (value.activity !== 'phonetics' || value.filter === 'regular' || value.filter === 'custom') &&
+    (value.custom === undefined ||
+      (Array.isArray(value.custom) &&
+        value.custom.every((id) => integer(id) && id >= 1 && id <= 223) &&
+        new Set(value.custom).size === value.custom.length))
   )
 }
 export function isProgress(value: unknown): value is Progress {
@@ -118,7 +122,9 @@ export function practicePool(
   now: number,
 ): Verb[] {
   return source.filter((verb) => {
-    if (settings.filter !== 'mixed' && verb.type !== settings.filter) return false
+    if (settings.filter === 'custom') {
+      if (!settings.custom?.includes(verb.id)) return false
+    } else if (settings.filter !== 'mixed' && verb.type !== settings.filter) return false
     if (settings.activity === 'phonetics' && verb.type !== 'regular') return false
     const entry = progress.verbs[verb.id]
     if (settings.mode === 'review') return entry?.lastCorrect === false

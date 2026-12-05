@@ -3,8 +3,10 @@ import { selectVerbs } from './session'
 import { validateAnswer, type AnswerField } from './validation'
 
 export interface PracticeSettings {
-  filter: 'regular' | 'irregular' | 'mixed'
+  filter: 'regular' | 'irregular' | 'mixed' | 'custom'
   count: number
+  /** Verb ids chosen by the user for the custom filter. */
+  custom?: number[]
   activity: 'forms' | 'translation' | 'phonetics'
   mode?: 'practice' | 'exam' | 'review' | 'spaced'
 }
@@ -30,7 +32,14 @@ export function createPractice(
 ): Exercise[] {
   const eligible =
     settings.activity === 'phonetics' ? source.filter((verb) => verb.type === 'regular') : source
-  return selectVerbs(eligible, settings.filter, settings.count, random).map((verb) => {
+  // A custom session practises every chosen verb; the pool is already filtered by id.
+  const custom = settings.filter === 'custom'
+  return selectVerbs(
+    eligible,
+    settings.filter === 'custom' ? 'mixed' : settings.filter,
+    custom ? eligible.length : settings.count,
+    random,
+  ).map((verb) => {
     const hidden: AnswerField[] =
       settings.activity === 'phonetics'
         ? ['edSound']

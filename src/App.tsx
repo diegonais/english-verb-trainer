@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Home } from './features/home/Home'
 import { Catalog } from './features/catalog/Catalog'
+import { VerbPicker } from './features/picker/VerbPicker'
 import { Practice } from './features/practice/Practice'
 import { Results } from './features/results/Results'
 import { Progress } from './features/progress/Progress'
@@ -24,9 +25,9 @@ import {
 import { verbs } from './lib/verbs'
 
 export function App() {
-  const [screen, setScreen] = useState<'home' | 'practice' | 'results' | 'progress' | 'catalog'>(
-    'home',
-  )
+  const [screen, setScreen] = useState<
+    'home' | 'practice' | 'results' | 'progress' | 'catalog' | 'picker'
+  >('home')
   const [settings, setSettings] = useState(() =>
     readStored(storageKeys.preferences, defaultSettings, isSettings),
   )
@@ -41,6 +42,10 @@ export function App() {
     window.scrollTo(0, 0)
     if (screen !== 'practice') main.current?.focus()
   }, [screen])
+  function saveSettings(next: PracticeSettings) {
+    setSettings(next)
+    if (!writeStored(storageKeys.preferences, next)) setStorageFailed(true)
+  }
   function start(selected: PracticeSettings) {
     const pool = practicePool(verbs, selected, progress, Date.now())
     if (!pool.length) return
@@ -70,13 +75,18 @@ export function App() {
         <Home
           onStart={start}
           settings={settings}
-          onSettingsChange={(next) => {
-            setSettings(next)
-            if (!writeStored(storageKeys.preferences, next)) setStorageFailed(true)
-          }}
+          onSettingsChange={saveSettings}
           progress={progress}
           onProgress={() => setScreen('progress')}
           onCatalog={() => setScreen('catalog')}
+          onPick={() => setScreen('picker')}
+        />
+      )}
+      {screen === 'picker' && (
+        <VerbPicker
+          selected={settings.custom ?? []}
+          onChange={(custom) => saveSettings({ ...settings, custom })}
+          onBack={() => setScreen('home')}
         />
       )}
       {screen === 'progress' && <Progress progress={progress} onBack={() => setScreen('home')} />}
@@ -105,8 +115,7 @@ export function App() {
               .map((result) => result.exercise)
             if (!failed.length) return
             const reviewSettings = { ...settings, mode: 'review' as const }
-            setSettings(reviewSettings)
-            if (!writeStored(storageKeys.preferences, reviewSettings)) setStorageFailed(true)
+            saveSettings(reviewSettings)
             setExercises(failed)
             setResults([])
             setScreen('practice')
